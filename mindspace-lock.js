@@ -13,7 +13,7 @@
   document.documentElement.classList.add("mindspace-locked");
   const style = document.createElement("style");
   style.textContent = `
-    html.mindspace-locked body > *:not(#mindspace-lock-screen) { visibility: hidden !important; }
+    html.mindspace-locked body > *:not(#mindspace-lock-screen):not(#mindspace-logo-reveal) { visibility: hidden !important; }
     #mindspace-lock-screen { visibility: visible !important; position: fixed; inset: 0; z-index: 2147483647;
       display:flex; align-items:center; justify-content:center; padding:24px; box-sizing:border-box;
       background: radial-gradient(ellipse at 50% 0%, #25345a 0%, #101522 52%, #080b12 100%);
