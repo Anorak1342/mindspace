@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Real Pool 3D | Mindspace</title>
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090909}#canvas{position:fixed;width:100%;height:100%;outline:none}.loading{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(#2976fa,#6919c6);color:white;font:700 18px system-ui}.loading.hidden{display:none}</style></head>
+<body><canvas id="canvas" tabindex="-1"></canvas><div class="loading" id="loading">Loading Real Pool 3D…</div>
+<script>
+const canvas=document.getElementById('canvas'),loading=document.getElementById('loading');
+let game=null;
+const buildUrl='https://cdn.jsdelivr.net/gh/z799gs/8poo@4d78100/Build';
+function fit(){const r=16/9;if(innerWidth/innerHeight>r){canvas.style.width=innerHeight*r+'px';canvas.style.height='100%'}else{canvas.style.width='100%';canvas.style.height=innerWidth/r+'px'}}
+fit();addEventListener('resize',fit);
+document.addEventListener('contextmenu',e=>e.preventDefault());
+function ATinstanceEnable(cb){if(game)cb();else setTimeout(()=>ATinstanceEnable(cb),1000)}
+let ATinstance=null,ysdk=null,player=null,leaderboard=null,payments=null,myGameInstance=null,initGame=false,nowFullAdOpen=false;
+function FullAdShow(){} function RewardedShow(id){if(game){game.SendMessage('YandexGame','OpenVideo');game.SendMessage('YandexGame','RewardVideo',id);game.SendMessage('YandexGame','CloseVideo')}}
+function StickyAdActivity(){} function InitLeaderboard(){if(game)game.SendMessage('YandexGame','InitializedLB')}
+function SetLeaderboardScores(){} function GetLeaderboardScores(n){if(game)game.SendMessage('YandexGame','LeaderboardEntries',JSON.stringify({technoName:n,isDefault:false,isInvertSortOrder:false,decimalOffset:0,type:'',entries:'no data',ranks:[],photos:[],names:[],scores:[],uniqueIDs:[]}))}
+function Review(){} function PromptShow(){} function PaintRBT(){} function StaticRBTDeactivate(){}
+var cloudSaves='noData';function SaveCloud(){}function LoadCloud(sendback){if(sendback&&game)game.SendMessage('YandexGame','SetLoadSaves','noData');return Promise.resolve('noData')}
+var paymentsData='none';function GetPayments(sendback){if(sendback&&game)game.SendMessage('YandexGame','PaymentsEntries','none');return Promise.resolve('none')}function BuyPayments(id){if(game)game.SendMessage('YandexGame','OnPurchaseFailed',id)}function ConsumePurchase(){}function ConsumePurchases(){}
+var environmentData=JSON.stringify({language:'en',domain:'com',deviceType:'desktop',isMobile:false,isDesktop:true,isTablet:false,isTV:false,appID:'0',browserLang:'en',payload:'',promptCanShow:false,reviewCanShow:false,platform:navigator.platform,browser:'Chrome'});
+function RequestingEnvironmentData(sendback){if(sendback&&game)game.SendMessage('YandexGame','SetEnvirData',environmentData);return Promise.resolve(environmentData)}
+var playerData=JSON.stringify({playerAuth:'rejected',playerName:'unauthorized',playerId:'unauthorized',playerPhoto:'null'});
+function InitPlayer(sendback){if(sendback&&game)game.SendMessage('YandexGame','SetInitializationSDK',playerData);return Promise.resolve(playerData)}function OpenAuthDialog(){}
+function InitGame(){initGame=true}
+async function loadWasmParts(){const parts=[];for(let i=0;i<9;i++){const r=await fetch(buildUrl+'/builld.wasm.br.part'+i);if(!r.ok)throw Error('Unable to load game data');parts.push(await r.arrayBuffer())}const total=parts.reduce((s,p)=>s+p.byteLength,0),merged=new Uint8Array(total);let offset=0;for(const p of parts){merged.set(new Uint8Array(p),offset);offset+=p.byteLength}return URL.createObjectURL(new Blob([merged],{type:'application/wasm'}))}
+async function startGame(){try{const wasmUrl=await loadWasmParts();const config={dataUrl:'https://cdn.jsdelivr.net/gh/z799gs/8poo@7a8aff0/Build/builld.data.br',frameworkUrl:buildUrl+'/builld.framework.js',codeUrl:wasmUrl,streamingAssetsUrl:'StreamingAssets',companyName:'EivaaGames',productName:'Real Pool 3D',productVersion:'2.6',showBanner:function(){}};const script=document.createElement('script');script.src=buildUrl+'/builld.loader.js';script.onload=()=>createUnityInstance(canvas,config,p=>{}).then(instance=>{game=myGameInstance=ATinstance=instance;loading.classList.add('hidden')}).catch(e=>{loading.textContent='Game failed to load. Please try again.';console.error(e)});script.onerror=()=>loading.textContent='Could not load the game engine.';document.body.appendChild(script)}catch(e){loading.textContent='Could not load game files. Please try again.';console.error(e)}}
+startGame();addEventListener('beforeunload',()=>{if(game)game.SendMessage('YandexGame','_SaveProgress')});
+</script></body></html>
