@@ -120,6 +120,20 @@ body.tab-away #away-cover{display:flex}
 :root[data-arcade-theme="void"]{--bg:#090611;--panel:#171126;--line:#49346b;--text:#f3edff;--muted:#aa9bc8;--mint:#c29aff;--gold:#f2c46d}
 :root[data-arcade-theme="royal"]{--bg:#100d19;--panel:#20182d;--line:#5d4775;--text:#fff7e8;--muted:#bca9cc;--mint:#d3b1ff;--gold:#f4ce75}
 :root[data-arcade-theme="celestial"]{--bg:#0d0c19;--panel:#19172a;--line:#62543e;--text:#fff8e7;--muted:#c4b89a;--mint:#ffe2a0;--gold:#f7c95c}
+
+/* Mindspace identity and game-launch transition */
+.mindspace-brand{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:900;letter-spacing:.5px}
+.mindspace-brand svg{width:32px;height:32px;flex:none;filter:drop-shadow(0 0 7px #83e6bd55)}
+.mindspace-brand .brand-name{font-size:18px}.mindspace-brand .brand-tag{color:var(--mint);font-size:11px;letter-spacing:1.4px;margin-left:4px}
+#game-launch-screen{position:fixed;inset:0;z-index:999999;display:none;place-items:center;background:radial-gradient(ellipse at 50% 40%,#132b2a 0%,#080d10 58%,#050608 100%);color:#f5f2ed}
+#game-launch-screen.active{display:grid;animation:launchFade .18s ease-out}
+.game-launch-inner{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;padding:24px}
+.game-launch-logo{width:clamp(90px,16vw,140px);height:auto;filter:drop-shadow(0 0 18px #83e6bd55);animation:launchPulse 1.15s ease-in-out infinite alternate}
+.game-launch-wordmark{font-size:clamp(20px,4vw,30px);font-weight:900;letter-spacing:3px}
+.game-launch-caption{font:11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:2px;color:#a9bdb7}
+.game-launch-spinner{width:25px;height:25px;border:2px solid #83e6bd35;border-top-color:var(--mint);border-radius:50%;animation:launchSpin .7s linear infinite}
+@keyframes launchSpin{to{transform:rotate(360deg)}}@keyframes launchPulse{to{transform:scale(1.045);opacity:.82}}@keyframes launchFade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.game-launch-logo,.game-launch-spinner{animation:none}}
 </style>
 <script type="module">import {applyTheme} from "./player-system.js";applyTheme();</script><script src="mindspace-lock.js" defer></script>
 </head>
@@ -127,7 +141,7 @@ body.tab-away #away-cover{display:flex}
 <div class="arcade-welcome-card"><div class="eyebrow">WELCOME TO MINDSPACE ARCADE</div><h1 id="arcade-welcome-title">Ready to play?</h1><p class="arcade-welcome-intro">A big collection of games, without the hunting around.</p>
 <div class="arcade-quick-tutorial"><div><span>1</span><strong>Find a game</strong><small>Use the search bar or genre filter.</small></div><div><span>2</span><strong>Press Play</strong><small>Choose a game card to launch it.</small></div><div><span>3</span><strong>Keep your favourites</strong><small>Star games to find them quickly next time.</small></div></div>
 <button type="button" id="enter-arcade">LET'S PLAY <span aria-hidden="true">→</span></button><small class="arcade-welcome-foot">This quick guide only appears the first time you visit on this browser.</small></div></section><main class="wrap">
-<header class="top"><div class="brand">mindspace <span>✳ ARCADE</span></div><nav class="toplinks"><button class="back" id="blank-launch" type="button" hidden>↗ Open blank tab</button><button class="back" id="tab-privacy" type="button">⌘ Tab privacy</button><a class="back hidden" id="admin-access" href="./admin.html">Manage access</a></nav></header>
+<header class="top"><a class="mindspace-brand" href="./" aria-label="Mindspace home"><svg viewBox="0 0 64 64" role="img" aria-label="Mindspace logo"><circle cx="32" cy="32" r="26" fill="none" stroke="#83e6bd" stroke-width="1.8"/><path d="M15 45V19L32 34 49 19V45" fill="none" stroke="#f5f2ed" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="51" cy="12" r="3.5" fill="#83e6bd"/></svg><span class="brand-name">mindspace <span class="brand-tag">✳ ARCADE</span></span></a><nav class="toplinks"><button class="back" id="blank-launch" type="button" hidden>↗ Open blank tab</button><button class="back" id="tab-privacy" type="button">⌘ Tab privacy</button><a class="back hidden" id="admin-access" href="./admin.html">Manage access</a></nav></header>
 <aside class="arcade-sidebar" aria-label="Arcade navigation">
   <div class="sidebar-heading">ARCADE MENU</div>
   <a class="side-link active" href="#overview" data-page="overview"><span>⌂</span> Overview</a>
@@ -264,6 +278,7 @@ body.tab-away #away-cover{display:flex}
 <p class="note" id="arcade-note">Mindspace Arcade · Select a game to play. Your study-library unlock stays in place.</p>
 </div>
 </main>
+<div id="game-launch-screen" aria-hidden="true"><div class="game-launch-inner"><svg class="game-launch-logo" viewBox="0 0 100 100" role="img" aria-label="Mindspace"><circle cx="50" cy="50" r="42" fill="none" stroke="#83e6bd" stroke-width="1.8"/><path d="M23 69V31L50 55 77 31V69" fill="none" stroke="#f5f2ed" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="81" cy="20" r="5" fill="#83e6bd"/></svg><div class="game-launch-wordmark">MINDSPACE</div><div class="game-launch-caption">PREPARING YOUR GAME</div><div class="game-launch-spinner" aria-hidden="true"></div></div></div>
 <div id="privacy-settings" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
  <div class="privacy-card">
   <h2 id="privacy-title">Tab privacy</h2>
@@ -444,6 +459,10 @@ document.getElementById("personal-record-form")?.addEventListener("submit",()=>r
  show(aliases[initial]||initial||"overview",false);
  window.addEventListener("hashchange",()=>show(aliases[location.hash.slice(1)]||location.hash.slice(1),false));
 })();
+</script>
+
+<script>
+(()=>{const screen=document.getElementById("game-launch-screen");if(!screen)return;document.addEventListener("click",event=>{const link=event.target.closest("a.play[href]");if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target==="_blank"||link.hasAttribute("download"))return;const url=new URL(link.href,location.href);if(url.origin!==location.origin)return;event.preventDefault();screen.classList.add("active");screen.setAttribute("aria-hidden","false");screen.querySelector(".game-launch-caption").textContent="OPENING "+(link.closest(".game")?.querySelector("h2")?.textContent||"YOUR GAME").toUpperCase();setTimeout(()=>{location.href=url.href;},650);});})();
 </script>
 <!-- Guest play is enabled for every arcade game. Account sign-in is optional. -->
 </body></html>
