@@ -124,6 +124,10 @@ body.tab-away #away-cover{display:flex}
 .mindspace-brand{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:900;letter-spacing:.5px}
 .mindspace-brand svg{width:32px;height:32px;flex:none;filter:drop-shadow(0 0 7px #3ef0d055)}
 .mindspace-brand .brand-name{font-size:18px}.mindspace-brand .brand-tag{color:var(--mint);font-size:11px;letter-spacing:1.4px;margin-left:4px}
+
+/* Consolidated arcade overview. */
+.hub-panel#favourite-games,.hub-panel#game-collections{display:none!important}
+.arcade-sidebar .side-subhead{display:none}
 </style>
 <script type="module">import {applyTheme} from "./player-system.js";applyTheme();</script><script src="mindspace-lock.js" defer></script>
 </head>
@@ -133,16 +137,8 @@ body.tab-away #away-cover{display:flex}
 <button type="button" id="enter-arcade">LET'S PLAY <span aria-hidden="true">→</span></button><small class="arcade-welcome-foot">This quick guide only appears the first time you visit on this browser.</small></div></section><main class="wrap">
 <header class="top"><a class="mindspace-brand" href="./" aria-label="Mindspace home"><svg viewBox="0 0 64 64" role="img" aria-label="Mindspace logo"><circle cx="32" cy="32" r="26" fill="none" stroke="#3ef0d0" stroke-width="1.5"/><path d="M15 45V19L32 34 49 19V45" fill="none" stroke="#eef3ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="51" cy="12" r="3.5" fill="#3ef0d0"/></svg><span class="brand-name">mindspace <span class="brand-tag">✳ ARCADE</span></span></a><nav class="toplinks"><button class="back" id="blank-launch" type="button" hidden>↗ Open blank tab</button><button class="back" id="tab-privacy" type="button">⌘ Tab privacy</button><a class="back hidden" id="admin-access" href="./admin.html">Manage access</a></nav></header>
 <aside class="arcade-sidebar" aria-label="Arcade navigation">
-  <div class="sidebar-heading">ARCADE MENU</div>
+  <div class="sidebar-heading">MINDSPACE</div>
   <a class="side-link active" href="#overview" data-page="overview"><span>⌂</span> Overview</a>
-  <a class="side-link" href="#daily" data-page="daily"><span>✦</span> Game of the day</a>
-  <a class="side-link" href="#all-games-page" data-page="all-games-page"><span>▦</span> All games</a>
-  <div class="sidebar-heading side-subhead">YOUR LIBRARY</div>
-  <a class="side-link" href="#recent" data-page="recent"><span>◷</span> Recently played</a>
-  <a class="side-link" href="#favourites" data-page="favourites"><span>★</span> Favourites</a>
-  <a class="side-link" href="#records" data-page="records"><span>♜</span> Personal records</a>
-  <a class="side-link" href="#collections" data-page="collections"><span>▤</span> Collections</a>
-  <div class="sidebar-heading side-subhead">MINDSPACE</div>
   <a class="side-link" href="./shop.html"><span>🛍</span> Shop</a>
 </aside>
 <div class="arcade-content">
@@ -400,54 +396,34 @@ document.getElementById("personal-record-form")?.addEventListener("submit",()=>r
 (()=>{
  const content=document.querySelector(".arcade-content");
  if(!content)return;
- const makePage=(id)=>{const page=document.createElement("section");page.className="arcade-page";page.id="page-"+id;page.dataset.pageView=id;content.appendChild(page);return page;};
- const overview=makePage("overview"),daily=makePage("daily"),library=makePage("all-games-page");
- const recent=makePage("recent"),favourites=makePage("favourites"),records=makePage("records"),collections=makePage("collections");
- const hero=document.getElementById("arcade-home");
- const dailyFeature=document.getElementById("daily-feature");
- const hub=document.getElementById("player-hub");
- const controls=content.querySelector(".controls");
- const count=document.getElementById("results-count");
- const games=document.getElementById("all-games");
- const note=document.getElementById("arcade-note");
- if(hero)overview.appendChild(hero);
- if(dailyFeature)daily.appendChild(dailyFeature);
- if(controls)library.appendChild(controls);
- if(count)library.appendChild(count);
- if(games)library.appendChild(games);
- if(note)library.appendChild(note);
- const move=(id,page)=>{const el=document.getElementById(id);if(el)page.appendChild(el);};
- move("recent-games",recent);
- move("favourite-games",favourites);
- move("personal-records",records);
- move("game-collections",collections);
- const headings={recent:"Recently Played",favourites:"Your Favourite Games",records:"Personal Records",collections:"Game Collections"};
- for(const [id,label] of Object.entries(headings)){
-   const page=document.getElementById("page-"+id);
-   const heading=document.createElement("div");
-   heading.className="page-heading";
-   heading.innerHTML='<div class="eyebrow">YOUR ARCADE</div><h1>'+label+'</h1>';
-   page.insertBefore(heading,page.firstChild);
- }
- function show(id,updateHash=true){
-   if(!document.getElementById("page-"+id))id="overview";
-   document.querySelectorAll("[data-page-view]").forEach(p=>p.hidden=p.dataset.pageView!==id);
-   document.querySelectorAll(".side-link[data-page]").forEach(a=>{
-     const active=a.dataset.page===id;
-     a.classList.toggle("active",active);
-     if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+ const overview=document.createElement("section");
+ overview.className="arcade-page";
+ overview.id="page-overview";
+ overview.dataset.pageView="overview";
+ content.appendChild(overview);
+ const moveToOverview=(selector)=>{const el=content.querySelector(selector);if(el)overview.appendChild(el);};
+ moveToOverview("#arcade-home");
+ moveToOverview("#daily-feature");
+ moveToOverview("#player-hub");
+ moveToOverview(".controls");
+ moveToOverview("#results-count");
+ moveToOverview("#all-games");
+ moveToOverview("#arcade-note");
+ const fav=document.getElementById("favourite-games");
+ const collections=document.getElementById("game-collections");
+ if(fav)fav.hidden=true;
+ if(collections)collections.hidden=true;
+ const showOverview=()=>{
+   document.querySelectorAll("[data-page-view]").forEach(p=>p.hidden=p!==overview);
+   document.querySelectorAll(".side-link[data-page]").forEach(link=>{
+     const active=link.dataset.page==="overview";
+     link.classList.toggle("active",active);
+     if(active)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
    });
-   if(updateHash)history.replaceState(null,"","#"+id);
-   window.scrollTo({top:0,behavior:"instant"});
- }
- document.querySelectorAll(".side-link[data-page]").forEach(a=>a.addEventListener("click",event=>{
-   event.preventDefault();show(a.dataset.page);
- }));
- const initial=location.hash.slice(1);
- const aliases={"all-games":"all-games-page","daily-feature":"daily","arcade-home":"overview"};
- show(aliases[initial]||initial||"overview",false);
- window.addEventListener("hashchange",()=>show(aliases[location.hash.slice(1)]||location.hash.slice(1),false));
-})();
+ };
+ showOverview();
+ window.addEventListener("hashchange",showOverview);
+})();;
 </script>
 
 <script>
