@@ -127,13 +127,14 @@ body.tab-away #away-cover{display:flex}
 
 /* Consolidated arcade overview. */
 .hub-panel#favourite-games,.hub-panel#game-collections{display:none!important}
+.favorite-toggle,.collection-add{display:none!important}
 .arcade-sidebar .side-subhead{display:none}
 </style>
 <script type="module">import {applyTheme} from "./player-system.js";applyTheme();</script><script src="mindspace-lock.js" defer></script>
 </head>
 <body><section id="arcade-first-visit" role="dialog" aria-modal="true" aria-labelledby="arcade-welcome-title">
 <div class="arcade-welcome-card"><div class="eyebrow">WELCOME TO MINDSPACE ARCADE</div><h1 id="arcade-welcome-title">Ready to play?</h1><p class="arcade-welcome-intro">A big collection of games, without the hunting around.</p>
-<div class="arcade-quick-tutorial"><div><span>1</span><strong>Find a game</strong><small>Use the search bar or genre filter.</small></div><div><span>2</span><strong>Press Play</strong><small>Choose a game card to launch it.</small></div><div><span>3</span><strong>Keep your favourites</strong><small>Star games to find them quickly next time.</small></div></div>
+<div class="arcade-quick-tutorial"><div><span>1</span><strong>Find a game</strong><small>Use the search bar or genre filter.</small></div><div><span>2</span><strong>Press Play</strong><small>Choose a game card to launch it.</small></div><div><span>3</span><strong>Find your next game</strong><small>Browse the library and jump straight in.</small></div></div>
 <button type="button" id="enter-arcade">LET'S PLAY <span aria-hidden="true">→</span></button><small class="arcade-welcome-foot">This quick guide only appears the first time you visit on this browser.</small></div></section><main class="wrap">
 <header class="top"><a class="mindspace-brand" href="./" aria-label="Mindspace home"><svg viewBox="0 0 64 64" role="img" aria-label="Mindspace logo"><circle cx="32" cy="32" r="26" fill="none" stroke="#3ef0d0" stroke-width="1.5"/><path d="M15 45V19L32 34 49 19V45" fill="none" stroke="#eef3ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="51" cy="12" r="3.5" fill="#3ef0d0"/></svg><span class="brand-name">mindspace <span class="brand-tag">✳ ARCADE</span></span></a><nav class="toplinks"><button class="back" id="blank-launch" type="button" hidden>↗ Open blank tab</button><button class="back" id="tab-privacy" type="button">⌘ Tab privacy</button><a class="back hidden" id="admin-access" href="./admin.html">Manage access</a></nav></header>
 <aside class="arcade-sidebar" aria-label="Arcade navigation">
