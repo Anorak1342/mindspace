@@ -201,8 +201,35 @@ function startMemory(){const icons=["🍋","🌙","🍉","🎧","🪴","⭐","�
 function startReflex(){modal("Reflex Check",'<p style="color:var(--muted);font-size:13px">Tap the button only when it turns green. False starts mean you try again.</p><div class="game-area" id="reflexArea"><button class="primary" id="reflexBtn" style="padding:22px 30px">Start round</button></div><p id="reflexResult" style="text-align:center;color:var(--mint)"></p>');$("#reflexBtn").onclick=()=>{const b=$("#reflexBtn");if(b.dataset.waiting==="yes"){clearTimeout(reflexTimeout);b.dataset.waiting="";b.textContent="Too soon! Try again";b.style.background="#ff9cc7";return}if(b.dataset.ready==="yes"){const ms=Date.now()-reflexStart;b.dataset.ready="";b.textContent="Try again";b.style.background="";$("#reflexResult").textContent="Your reaction time: "+ms+" ms";return}b.dataset.waiting="yes";b.textContent="Wait for green…";b.style.background="#ffdf8a";reflexTimeout=setTimeout(()=>{if(!$("#reflexBtn"))return;b.dataset.waiting="";b.dataset.ready="yes";b.textContent="TAP NOW!";b.style.background="#9df3d0";reflexStart=Date.now()},1000+Math.random()*2800)}}
 function startNumber(){modal("Number Dash",'<p style="color:var(--muted);font-size:13px">Quick maths: solve the sum as fast as you can.</p><div class="game-area"><div><div style="font-size:12px;color:var(--muted)">WHAT IS</div><div id="sum" style="font-size:40px;font-weight:850;margin:12px 0"></div><div class="field"><input id="numberAnswer" inputmode="numeric" placeholder="Your answer" style="text-align:center;font-size:20px"></div><button class="primary" id="checkNumber">Check answer</button><p id="numberResult"></p></div></div><button class="secondary" id="nextSum">New sum</button>');function newSum(){let a=Math.floor(Math.random()*40)+10,b=Math.floor(Math.random()*40)+10;$("#sum").textContent=a+" + "+b;$("#sum").dataset.answer=a+b;$("#numberAnswer").value="";$("#numberResult").textContent=""}newSum();$("#checkNumber").onclick=()=>{const ok=Number($("#numberAnswer").value)===Number($("#sum").dataset.answer);$("#numberResult").textContent=ok?"Correct! Your brain is warmed up.":"Not quite. Try again!";$("#numberResult").style.color=ok?"#9df3d0":"#ff9cc7"};$("#nextSum").onclick=newSum;$("#numberAnswer").onkeydown=e=>{if(e.key==="Enter")$("#checkNumber").click()}}
 
-/* Arcade shortcut: Enter three times or press Ctrl. */
-(()=>{let enterCount=0,enterTimer=null;const openArcade=()=>{try{localStorage.setItem("ms-arcade-unlocked","yes")}catch(e){};window.location.href="./arcade.html"};window.addEventListener("keydown",e=>{const tag=(e.target?.tagName||"").toLowerCase();if(["input","textarea","select"].includes(tag)||e.target?.isContentEditable)return;if(e.code==="Enter"){enterCount++;clearTimeout(enterTimer);enterTimer=setTimeout(()=>{enterCount=0},1400);if(enterCount>=3){enterCount=0;openArcade()}}else if(e.key==="Control"||e.code==="ControlLeft"||e.code==="ControlRight"){e.preventDefault();openArcade()}})})();
+/* Hidden arcade shortcuts: Enter x3, Ctrl, or Ctrl+1. */
+(()=>{
+ let enterCount=0,enterTimer=null,ctrlHeld=false,ctrlUsedWithOne=false;
+ const openArcade=()=>{
+  try{localStorage.setItem("ms-arcade-unlocked","yes")}catch(e){}
+  window.location.href="./arcade.html";
+ };
+ const typing=e=>{
+  const tag=(e.target?.tagName||"").toLowerCase();
+  return ["input","textarea","select"].includes(tag)||e.target?.isContentEditable;
+ };
+ window.addEventListener("keydown",e=>{
+  if(typing(e))return;
+  if(e.key==="Control"||e.code==="ControlLeft"||e.code==="ControlRight"){ctrlHeld=true;ctrlUsedWithOne=false;return;}
+  if(e.ctrlKey&&(e.code==="Digit1"||e.code==="Numpad1")){ctrlUsedWithOne=true;e.preventDefault();openArcade();return;}
+  if(e.code==="Enter"){
+   enterCount++;clearTimeout(enterTimer);
+   enterTimer=setTimeout(()=>{enterCount=0},1400);
+   if(enterCount>=3){enterCount=0;openArcade();}
+  }
+ },true);
+ window.addEventListener("keyup",e=>{
+  if(typing(e))return;
+  if((e.key==="Control"||e.code==="ControlLeft"||e.code==="ControlRight")&&ctrlHeld&&!ctrlUsedWithOne){
+   ctrlHeld=false;openArcade();return;
+  }
+  if(e.key==="Control"||e.code==="ControlLeft"||e.code==="ControlRight")ctrlHeld=false;
+ },true);
+})();
 
 $("[data-game]").forEach(b=>b.onclick=()=>({memory:startMemory,reflex:startReflex,number:startNumber}[b.dataset.game])());renderDecks();renderWeek();updateTimer();checkLibrary();
 </script>
