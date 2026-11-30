@@ -94,29 +94,10 @@ body{background:radial-gradient(ellipse at 8% 0%,#e3eaff,transparent 40%),radial
 .school-link span{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:3px}
 .school-link .school-arrow{font-size:19px;color:#278c70;flex:none}
 @media(max-width:760px){.school-links{grid-template-columns:1fr}}
-/* Personal Layout Studio */
-.layout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px;align-items:start}.layout-grid>section{min-width:0;margin:0}.layout-grid>section.layout-half{grid-column:span 1}.layout-grid>section.layout-full{grid-column:1/-1}.layout-grid.layout-editing>section{outline:2px dashed #8a78df;outline-offset:7px;border-radius:12px;cursor:grab}.layout-grid.layout-editing>section.layout-dragging{opacity:.45}.layout-grid.layout-editing>section.layout-drop-target{outline-color:#278c70;background:#d9f4e922}@media(max-width:760px){.layout-grid{grid-template-columns:1fr;gap:22px}.layout-grid>section.layout-half,.layout-grid>section.layout-full{grid-column:1/-1}}
-.layout-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}.layout-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:8px;padding:11px 12px;background:#f6f8fc;border:1px solid var(--line);border-radius:12px;margin:8px 0}.layout-row strong{font-size:13px}.layout-row small{display:block;color:var(--muted);font-size:10px}.layout-row select{max-width:110px;padding:7px;border:1px solid var(--line);border-radius:8px;background:white;color:#30364b}.layout-row button{padding:7px 9px;border-radius:8px;background:#e9edf6;color:#30364b}.layout-hint{font-size:12px;color:var(--muted);margin:8px 0 14px}
-
-/* Personal profile, colour themes and daily reflections */
-.profile-open{display:flex;align-items:center;gap:8px;padding:5px 10px 5px 5px;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--text);font-weight:750;font-size:12px}
-.profile-avatar{height:34px;width:34px;border-radius:50%;display:grid;place-items:center;background:var(--profile-accent,#dff4eb);font-size:19px}
-.profile-card{padding:17px;border:1px solid var(--line);border-radius:16px;background:var(--panel);margin:12px 0}
-.profile-preview{display:flex;align-items:center;gap:13px}.profile-preview .profile-avatar{height:56px;width:56px;font-size:27px}
-.profile-preview strong{font-size:17px}.profile-preview p{margin:2px 0;color:var(--muted);font-size:12px}
-.profile-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
-.profile-fields .field{min-width:0}.profile-fields input,.profile-fields textarea,.daily-entry textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#f8faff;color:#20263a}
-.profile-fields textarea{min-height:70px;resize:vertical}
-.theme-swatches{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0}
-.theme-swatch{height:35px;width:35px;border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px var(--line);padding:0}
-.theme-swatch[aria-pressed="true"]{box-shadow:0 0 0 2px var(--text)}
-.color-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.color-pair label{display:grid;gap:6px;color:var(--muted);font-size:11px}.color-pair input{width:100%;height:40px;border:1px solid var(--line);border-radius:9px;background:white;padding:4px}
-.daily-entry textarea{min-height:86px;resize:vertical}.daily-history{display:grid;gap:8px;margin-top:12px}.daily-history article{padding:10px 12px;border-radius:11px;background:#f6f8fc;border:1px solid var(--line)}.daily-history time{font-size:10px;color:var(--muted)}.daily-history p{margin:3px 0 0;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
-@media(max-width:520px){.profile-fields,.color-pair{grid-template-columns:1fr}.profile-open #profileName{display:none}}
 </style>
 </head><body><div class="app">
-<header class="topbar"><div class="brand"><div class="logo">m</div><div>mindspace<small>make room to learn</small></div></div><div class="top-right"><button class="secondary" id="layoutStudio" type="button">▦ Customise layout</button><button class="profile-open" id="profileOpen" type="button"><span class="profile-avatar" id="headerAvatar">🙂</span><span id="profileName">My profile</span></button></div></header>
-<main id="mainContent" class="layout-grid"><section class="hero" data-layout-id="welcome" data-layout-title="Welcome banner"><div class="welcome"><div class="eyebrow">YOUR SPACE TO FOCUS</div><h1>A little progress<br>goes a long way.</h1><p>Pick up where you left off, make a new deck, or give your brain a five-minute reset.</p><button class="primary" id="startStudy">✦ Start studying</button> <button class="secondary" id="newDeckHero">＋ New deck</button></div><aside class="hero-side"><div><div class="side-label">YOUR WEEK AT A GLANCE</div><div class="streak"><div class="streak-icon">✺</div><div><strong id="streakNum">1 day</strong><span>Showing up counts.</span></div></div></div><div class="week" id="week"></div></aside></section>
+<header class="topbar"><div class="brand"><div class="logo">m</div><div>mindspace<small>make room to learn</small></div></div><div class="top-right"></div></header>
+<main id="mainContent"><section class="hero" data-layout-id="welcome" data-layout-title="Welcome banner"><div class="welcome"><div class="eyebrow">YOUR SPACE TO FOCUS</div><h1>A little progress<br>goes a long way.</h1><p>Pick up where you left off, make a new deck, or give your brain a five-minute reset.</p><button class="primary" id="startStudy">✦ Start studying</button> <button class="secondary" id="newDeckHero">＋ New deck</button></div><aside class="hero-side"><div><div class="side-label">YOUR WEEK AT A GLANCE</div><div class="streak"><div class="streak-icon">✺</div><div><strong id="streakNum">1 day</strong><span>Showing up counts.</span></div></div></div><div class="week" id="week"></div></aside></section>
 <section data-layout-id="school" data-layout-title="School learning"><div class="section-head"><div><h2>School learning</h2><p>Quick links to your online school platforms.</p></div></div><div class="school-links">
 <a class="school-link" href="https://app.educationperfect.com/learning/dashboard" target="_blank" rel="noopener noreferrer"><div>Education Perfect<span>Lessons, activities and revision</span></div><span class="school-arrow" aria-hidden="true">↗</span></a>
 <a class="school-link" href="https://mathspace.co/au" target="_blank" rel="noopener noreferrer"><div>Mathspace<span>Mathematics practice and learning</span></div><span class="school-arrow" aria-hidden="true">↗</span></a>
@@ -189,95 +170,6 @@ year7Decks.forEach(seed=>{
 if(!Array.isArray(decks)||!decks.length){decks=JSON.parse(JSON.stringify(starter));decksChanged=true;}
 if(decksChanged)save();
 
-/* Layout Studio: personal section order, visibility, widths and starter presets. */
-const layoutSections=()=>[...document.querySelectorAll("#mainContent > section[data-layout-id]")];
-const layoutDefaults=[
- {id:"welcome",title:"Welcome banner",visible:true,size:"full"},
- {id:"school",title:"School learning",visible:true,size:"full"},
- {id:"decks",title:"Study decks",visible:true,size:"full"},
- {id:"toolkit",title:"Focus toolkit",visible:true,size:"full"}
-];
-const layoutPresets={
- classic:{name:"Classic",order:["welcome","school","decks","toolkit"],hidden:[],half:[]},
- gamer:{name:"Gamer",order:["welcome","decks","toolkit","school"],hidden:["school"],half:["toolkit"]},
- study:{name:"Study",order:["welcome","decks","toolkit","school"],hidden:[],half:["toolkit"]},
- minimal:{name:"Minimal",order:["welcome","decks","toolkit","school"],hidden:["school","toolkit"],half:[]}
-};
-function readLayout(){try{const saved=JSON.parse(localStorage.getItem("ms-layout")||"null");if(saved&&Array.isArray(saved.order))return saved}catch(e){}return {order:layoutDefaults.map(x=>x.id),hidden:[],half:[]}}
-let currentLayout=readLayout();
-function applyLayout(){const root=$("#mainContent");if(!root)return;const byId=new Map(layoutSections().map(el=>[el.dataset.layoutId,el]));currentLayout.order.forEach(id=>{const el=byId.get(id);if(el)root.append(el)});layoutSections().forEach(el=>{const id=el.dataset.layoutId;el.hidden=currentLayout.hidden.includes(id);el.classList.toggle("layout-half",currentLayout.half.includes(id));el.classList.toggle("layout-full",!currentLayout.half.includes(id));});}
-function saveLayout(){localStorage.setItem("ms-layout",JSON.stringify(currentLayout));applyLayout();toast("Your layout has been saved.");}
-function layoutEditor(){const names=Object.fromEntries(layoutDefaults.map(x=>[x.id,x.title]));const rows=currentLayout.order.map((id,i)=>{const hidden=currentLayout.hidden.includes(id),half=currentLayout.half.includes(id);return '<div class="layout-row" data-layout-row="'+id+'"><div><strong>'+names[id]+'</strong><small>'+(hidden?"Hidden":half?"Half width":"Full width")+'</small></div><select aria-label="Size for '+names[id]+'" data-size="'+id+'"><option value="full" '+(!half?'selected':'')+'>Full width</option><option value="half" '+(half?'selected':'')+'>Half width</option></select><button type="button" data-visible="'+id+'">'+(hidden?"Show":"Hide")+'</button><div style="grid-column:1/-1;display:flex;gap:6px"><button type="button" data-up="'+id+'" '+(i===0?'disabled':'')+'>↑ Move up</button><button type="button" data-down="'+id+'" '+(i===currentLayout.order.length-1?'disabled':'')+'>↓ Move down</button></div></div>'}).join("");modal("Customise your Mindspace",'<p style="color:var(--muted);font-size:13px">Arrange your home page, choose what appears and decide how much space each section gets. Changes are saved on this device.</p><div class="field"><label>Start with a layout preset</label><select id="layoutPreset" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#f8faff;color:#20263a"><option value="">Choose a preset…</option><option value="classic">Classic · Everything in order</option><option value="gamer">Gamer · Your decks and tools first</option><option value="study">Study · Revision focused</option><option value="minimal">Minimal · Keep it simple</option></select></div><div class="layout-toolbar"><button class="primary" id="layoutDragToggle" type="button">↕ Drag to rearrange</button><button class="secondary" id="layoutReset" type="button">Reset layout</button></div><p class="layout-hint">You can also use the arrows to move sections. Half-width sections sit side by side on larger screens.</p><div id="layoutRows">'+rows+'</div><div class="modal-actions" style="margin-top:16px"><button class="primary" id="layoutSave" type="button">Save my layout</button><button class="secondary" id="layoutDone" type="button">Done</button></div>');
-$("#layoutPreset").onchange=e=>{const p=layoutPresets[e.target.value];if(!p)return;currentLayout={order:[...p.order],hidden:[...p.hidden],half:[...p.half]};layoutEditor();$("#layoutPreset").value=e.target.value};
-$("#layoutReset").onclick=()=>{currentLayout={order:layoutDefaults.map(x=>x.id),hidden:[],half:[]};layoutEditor();toast("Original layout restored. Save to keep it.")};
-$("#layoutSave").onclick=()=>{saveLayout();closeModal()};
-$("#layoutDone").onclick=closeModal;
-$("#layoutRows").querySelectorAll("[data-visible]").forEach(b=>b.onclick=()=>{const id=b.dataset.visible;currentLayout.hidden=currentLayout.hidden.includes(id)?currentLayout.hidden.filter(x=>x!==id):[...currentLayout.hidden,id];layoutEditor()});
-$("#layoutRows").querySelectorAll("[data-size]").forEach(sel=>sel.onchange=()=>{const id=sel.dataset.size;currentLayout.half=sel.value==="half"?[...new Set([...currentLayout.half,id])]:currentLayout.half.filter(x=>x!==id);layoutEditor()});
-$("#layoutRows").querySelectorAll("[data-up]").forEach(b=>b.onclick=()=>moveLayout(b.dataset.up,-1));
-$("#layoutRows").querySelectorAll("[data-down]").forEach(b=>b.onclick=()=>moveLayout(b.dataset.down,1));
-$("#layoutDragToggle").onclick=()=>{closeModal();enableLayoutDragging();toast("Drag sections to rearrange, then press Esc to finish and save.")};
-}
-function moveLayout(id,delta){const i=currentLayout.order.indexOf(id),j=i+delta;if(j<0||j>=currentLayout.order.length)return;[currentLayout.order[i],currentLayout.order[j]]=[currentLayout.order[j],currentLayout.order[i]];layoutEditor()}
-function enableLayoutDragging(){const root=$("#mainContent");root.classList.add("layout-editing");layoutSections().forEach(el=>{el.draggable=true;el.addEventListener("dragstart",layoutDragStart);el.addEventListener("dragover",layoutDragOver);el.addEventListener("drop",layoutDrop);el.addEventListener("dragend",layoutDragEnd)});const stop=()=>{root.classList.remove("layout-editing");layoutSections().forEach(el=>{el.draggable=false;el.classList.remove("layout-dragging","layout-drop-target");el.removeEventListener("dragstart",layoutDragStart);el.removeEventListener("dragover",layoutDragOver);el.removeEventListener("drop",layoutDrop);el.removeEventListener("dragend",layoutDragEnd)});currentLayout.order=layoutSections().map(el=>el.dataset.layoutId);layoutEditor()};window.addEventListener("keydown",function esc(e){if(e.key==="Escape"){window.removeEventListener("keydown",esc);stop()}})}
-function layoutDragStart(e){e.dataTransfer.setData("text/plain",e.currentTarget.dataset.layoutId);e.currentTarget.classList.add("layout-dragging")}
-function layoutDragOver(e){e.preventDefault();e.currentTarget.classList.add("layout-drop-target")}
-function layoutDrop(e){e.preventDefault();const from=e.dataTransfer.getData("text/plain"),to=e.currentTarget.dataset.layoutId;if(!from||from===to)return;const a=currentLayout.order.indexOf(from),b=currentLayout.order.indexOf(to);currentLayout.order.splice(a,1);currentLayout.order.splice(b,0,from);applyLayout()}
-function layoutDragEnd(e){layoutSections().forEach(el=>el.classList.remove("layout-dragging","layout-drop-target"));currentLayout.order=layoutSections().map(el=>el.dataset.layoutId)}
-$("#layoutStudio").onclick=layoutEditor;
-applyLayout();
-
-
-/* Profile data and daily mood sentence are private to this browser. */
-const profileDefaults={name:"My profile",avatar:"🙂",bio:"A little space that's completely yours.",accent:"#35ae88",background:"#f4f7fb",preset:"mint"};
-const profilePresets={
- mint:{accent:"#35ae88",background:"#f4f7fb"},
- ocean:{accent:"#3986c9",background:"#f1f6fc"},
- lavender:{accent:"#8a78df",background:"#f5f2fc"},
- sunset:{accent:"#df805e",background:"#fcf4ef"},
- rose:{accent:"#d56d9b",background:"#fcf2f7"},
- midnight:{accent:"#a18af0",background:"#202238"}
-};
-function readProfile(){try{return {...profileDefaults,...JSON.parse(localStorage.getItem("ms-profile")||"{}")}}catch(e){return {...profileDefaults}}}
-let userProfile=readProfile();
-function applyProfile(){
- const p=userProfile,root=document.documentElement;
- root.style.setProperty("--mint",p.accent);
- root.style.setProperty("--profile-accent",p.accent);
- root.style.setProperty("--bg",p.background);
- const dark=p.background.toLowerCase()==="#202238";
- if(dark){
-  root.style.setProperty("--panel","#292c46");root.style.setProperty("--panel2","#343854");root.style.setProperty("--text","#f4f3ff");root.style.setProperty("--muted","#b8b5d0");root.style.setProperty("--line","#454965");
-  document.body.style.background="radial-gradient(ellipse at 8% 0%,#39385d,transparent 40%),radial-gradient(ellipse at 95% 8%,#244c50,transparent 32%),var(--bg)";
-  document.body.style.color="#f4f3ff";
- }else{
-  root.style.setProperty("--panel","#ffffff");root.style.setProperty("--panel2","#e9eef7");root.style.setProperty("--text","#20263a");root.style.setProperty("--muted","#68728b");root.style.setProperty("--line","#dce3ef");
-  document.body.style.background="radial-gradient(ellipse at 8% 0%,#e3eaff,transparent 40%),radial-gradient(ellipse at 95% 8%,#ddf6ec,transparent 32%),var(--bg)";
-  document.body.style.color="#20263a";
- }
- root.style.setProperty("--mint",p.accent);
- document.querySelectorAll(".primary").forEach(b=>{b.style.background=p.accent});
- const av=$("#headerAvatar"),name=$("#profileName");if(av)av.textContent=p.avatar||"🙂";if(name)name.textContent=p.name||"My profile";
-}
-function readDaily(){try{return JSON.parse(localStorage.getItem("ms-daily-reflections")||"{}")}catch(e){return {}}}
-function profileEditor(){
- const p=userProfile,today=new Date().toLocaleDateString("en-CA"),entries=readDaily(),todayEntry=entries[today]||{mood:"🙂",sentence:""};
- const swatches=Object.entries(profilePresets).map(([key,v])=>'<button type="button" class="theme-swatch" data-theme="'+key+'" aria-label="'+key+' theme" aria-pressed="'+(p.preset===key)+'" style="background:'+v.accent+'"></button>').join("");
- const history=Object.keys(entries).sort().reverse().slice(0,7).map(date=>'<article><time>'+date+'</time><p>'+escapeProfileText(entries[date].mood||"")+" "+escapeProfileText(entries[date].sentence||"")+'</p></article>').join("");
- modal("Your personal profile",'<div class="profile-card"><div class="profile-preview"><div class="profile-avatar" id="profilePreviewAvatar">'+escapeProfileText(p.avatar)+'</div><div><strong id="profilePreviewName">'+escapeProfileText(p.name)+'</strong><p id="profilePreviewBio">'+escapeProfileText(p.bio)+'</p></div></div></div><div class="profile-fields"><div class="field"><label>Display name</label><input id="editProfileName" maxlength="24" value="'+escapeProfileText(p.name)+'" placeholder="Your name"></div><div class="field"><label>Choose an avatar</label><input id="editProfileAvatar" maxlength="4" value="'+escapeProfileText(p.avatar)+'" placeholder="🙂"></div><div class="field" style="grid-column:1/-1"><label>Short bio</label><textarea id="editProfileBio" maxlength="100" placeholder="A little about you...">'+escapeProfileText(p.bio)+'</textarea></div></div><div class="profile-card"><strong>Choose your main colours</strong><p style="font-size:12px;color:var(--muted);margin:4px 0">Pick a palette or set your own accent and background.</p><div class="theme-swatches">'+swatches+'</div><div class="color-pair"><label>Accent colour<input type="color" id="profileAccent" value="'+p.accent+'"></label><label>Background colour<input type="color" id="profileBackground" value="'+p.background+'"></label></div></div><div class="profile-card daily-entry"><strong>Today's feeling</strong><p style="font-size:12px;color:var(--muted);margin:4px 0 10px">One sentence to capture how today feels. Only you can see this on this device.</p><div class="field"><label>Choose a mood</label><select id="dailyMood" style="padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#20263a"><option>🙂</option><option>😄</option><option>😌</option><option>😐</option><option>😔</option><option>😣</option><option>😴</option><option>🤩</option><option>😤</option><option>🥰</option></select></div><textarea id="dailySentence" maxlength="180" placeholder="Today I feel...">'+escapeProfileText(todayEntry.sentence)+'</textarea><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:9px"><small id="dailyCount" style="color:var(--muted)">0 / 180</small><button class="primary" id="saveDaily">Save today's sentence</button></div></div><div class="profile-card"><strong>Recent reflections</strong><div class="daily-history">'+(history||'<p style="font-size:12px;color:var(--muted)">Your saved daily sentences will appear here.</p>')+'</div></div><div class="modal-actions"><button class="primary" id="saveProfile">Save profile</button><button class="secondary" id="closeProfile">Close</button></div>');
- const syncPreview=()=>{$("#profilePreviewName").textContent=$("#editProfileName").value||"My profile";$("#profilePreviewBio").textContent=$("#editProfileBio").value;$("#profilePreviewAvatar").textContent=$("#editProfileAvatar").value||"🙂"};
- ["editProfileName","editProfileBio","editProfileAvatar"].forEach(id=>$("#"+id).addEventListener("input",syncPreview));
- const count=()=>$("#dailyCount").textContent=$("#dailySentence").value.length+" / 180";count();$("#dailySentence").addEventListener("input",count);
- $("#dailyMood").value=todayEntry.mood||"🙂";
- $("#saveDaily").onclick=()=>{const sentence=$("#dailySentence").value.trim();if(!sentence){toast("Write a sentence first.");return}const data=readDaily();data[today]={mood:$("#dailyMood").value,sentence};localStorage.setItem("ms-daily-reflections",JSON.stringify(data));toast("Today's reflection has been saved.");profileEditor()};
- $("#saveProfile").onclick=()=>{userProfile={...userProfile,name:$("#editProfileName").value.trim()||"My profile",avatar:$("#editProfileAvatar").value.trim()||"🙂",bio:$("#editProfileBio").value.trim(),accent:$("#profileAccent").value,background:$("#profileBackground").value};userProfile.preset="custom";localStorage.setItem("ms-profile",JSON.stringify(userProfile));applyProfile();toast("Your profile has been saved.");closeModal()};
- $("#closeProfile").onclick=closeModal;
- $("#modalBody").querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>{const key=b.dataset.theme,v=profilePresets[key];userProfile.preset=key;$("#profileAccent").value=v.accent;$("#profileBackground").value=v.background;$("#modalBody").querySelectorAll("[data-theme]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))});
-}
-function escapeProfileText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-$("#profileOpen").onclick=profileEditor;
-applyProfile();
-
 function toast(s){const t=$("#toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2100)}
 function renderDecks(){
  const root=$("#decks");if(!root)return;root.innerHTML="";
@@ -309,8 +201,8 @@ function startMemory(){const icons=["🍋","🌙","🍉","🎧","🪴","⭐","�
 function startReflex(){modal("Reflex Check",'<p style="color:var(--muted);font-size:13px">Tap the button only when it turns green. False starts mean you try again.</p><div class="game-area" id="reflexArea"><button class="primary" id="reflexBtn" style="padding:22px 30px">Start round</button></div><p id="reflexResult" style="text-align:center;color:var(--mint)"></p>');$("#reflexBtn").onclick=()=>{const b=$("#reflexBtn");if(b.dataset.waiting==="yes"){clearTimeout(reflexTimeout);b.dataset.waiting="";b.textContent="Too soon! Try again";b.style.background="#ff9cc7";return}if(b.dataset.ready==="yes"){const ms=Date.now()-reflexStart;b.dataset.ready="";b.textContent="Try again";b.style.background="";$("#reflexResult").textContent="Your reaction time: "+ms+" ms";return}b.dataset.waiting="yes";b.textContent="Wait for green…";b.style.background="#ffdf8a";reflexTimeout=setTimeout(()=>{if(!$("#reflexBtn"))return;b.dataset.waiting="";b.dataset.ready="yes";b.textContent="TAP NOW!";b.style.background="#9df3d0";reflexStart=Date.now()},1000+Math.random()*2800)}}
 function startNumber(){modal("Number Dash",'<p style="color:var(--muted);font-size:13px">Quick maths: solve the sum as fast as you can.</p><div class="game-area"><div><div style="font-size:12px;color:var(--muted)">WHAT IS</div><div id="sum" style="font-size:40px;font-weight:850;margin:12px 0"></div><div class="field"><input id="numberAnswer" inputmode="numeric" placeholder="Your answer" style="text-align:center;font-size:20px"></div><button class="primary" id="checkNumber">Check answer</button><p id="numberResult"></p></div></div><button class="secondary" id="nextSum">New sum</button>');function newSum(){let a=Math.floor(Math.random()*40)+10,b=Math.floor(Math.random()*40)+10;$("#sum").textContent=a+" + "+b;$("#sum").dataset.answer=a+b;$("#numberAnswer").value="";$("#numberResult").textContent=""}newSum();$("#checkNumber").onclick=()=>{const ok=Number($("#numberAnswer").value)===Number($("#sum").dataset.answer);$("#numberResult").textContent=ok?"Correct! Your brain is warmed up.":"Not quite. Try again!";$("#numberResult").style.color=ok?"#9df3d0":"#ff9cc7"};$("#nextSum").onclick=newSum;$("#numberAnswer").onkeydown=e=>{if(e.key==="Enter")$("#checkNumber").click()}}
 
-/* Hidden arcade shortcuts: Enter x3, Ctrl once, or 1 once. */
-(()=>{let enterCount=0,enterTimer=null;const openArcade=()=>{try{localStorage.setItem("ms-arcade-unlocked","yes")}catch(e){};window.location.href="./arcade.html"};window.addEventListener("keydown",e=>{const tag=(e.target?.tagName||"").toLowerCase();if(["input","textarea","select"].includes(tag)||e.target?.isContentEditable)return;if(e.code==="Enter"){enterCount++;clearTimeout(enterTimer);enterTimer=setTimeout(()=>{enterCount=0},1400);if(enterCount>=3){enterCount=0;openArcade()}}else if(e.code==="ControlLeft"||e.code==="ControlRight"){openArcade()}else if(e.code==="Digit1"||e.code==="Numpad1"){openArcade()}})})();
+/* Arcade shortcut: Enter three times or press Ctrl. */
+(()=>{let enterCount=0,enterTimer=null;const openArcade=()=>{try{localStorage.setItem("ms-arcade-unlocked","yes")}catch(e){};window.location.href="./arcade.html"};window.addEventListener("keydown",e=>{const tag=(e.target?.tagName||"").toLowerCase();if(["input","textarea","select"].includes(tag)||e.target?.isContentEditable)return;if(e.code==="Enter"){enterCount++;clearTimeout(enterTimer);enterTimer=setTimeout(()=>{enterCount=0},1400);if(enterCount>=3){enterCount=0;openArcade()}}else if(e.key==="Control"||e.code==="ControlLeft"||e.code==="ControlRight"){e.preventDefault();openArcade()}})})();
 
 $("[data-game]").forEach(b=>b.onclick=()=>({memory:startMemory,reflex:startReflex,number:startNumber}[b.dataset.game])());renderDecks();renderWeek();updateTimer();checkLibrary();
 </script>
