@@ -438,5 +438,13 @@ document.getElementById("personal-record-form")?.addEventListener("submit",()=>r
 
 <script>
 
+<script>
+/* Keep game navigation isolated from the study page and arcade overview. */
+(()=>{
+  const links=[...document.querySelectorAll("#all-games a.play, #daily-link")];
+  for(const link of links){ link.target="_blank"; link.rel="noopener"; }
+})();
+</script>
+
 <!-- Guest play is enabled for every arcade game. Account sign-in is optional. -->
 </body></html>
