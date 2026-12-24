@@ -3,104 +3,135 @@
 <head>
 <meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="./brain.svg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090909">
+<meta name="theme-color" content="#0b0d12">
 <title>Mindspace Arcade</title>
 <style>
-:root{color-scheme:dark;--bg:#090909;--panel:#111;--line:#343434;--text:#f5f2ed;--muted:#999;--mint:#83e6bd;--gold:#f2c46d}
+:root{color-scheme:dark;--bg:#0b0d12;--panel:#141821;--line:#262c39;--text:#eef1f7;--muted:#8d96aa;--mint:#83e6bd;--gold:#f2c46d;--radius:16px}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,Segoe UI,sans-serif}
-.wrap{width:min(1450px,calc(100% - 44px));margin:auto;padding:22px 0 58px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:34px}
-.brand{font-weight:900;letter-spacing:.5px}.brand span{color:var(--mint)}
-.back{border:1px solid var(--line);padding:8px 13px;border-radius:7px;text-decoration:none;color:inherit;font-weight:700}
-.hero{margin-bottom:27px}.eyebrow{font-size:11px;letter-spacing:3px;font-weight:900;color:var(--mint)}
-h1{font-family:Georgia,serif;font-size:clamp(34px,5vw,54px);line-height:1.05;margin:8px 0 8px}
-.hero p{margin:0;color:#aaa;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px}
-.games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.game{min-width:0;min-height:255px;background:var(--panel);border:2px solid var(--line);padding:24px 25px 20px;display:flex;flex-direction:column;transition:border-color .16s,transform .16s,background .16s}
-.game:hover{border-color:#aaa;background:#151515;transform:translateY(-2px)}
-.icon{font-size:43px;line-height:1;margin:4px 0 22px}
-h2{font-family:Georgia,'Times New Roman',serif;font-size:23px;line-height:1.1;margin:0 0 13px;letter-spacing:.3px}
-.desc{color:#999;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;margin:0 0 20px;min-height:40px}
-.play{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:auto;padding:11px 14px;background:var(--mint);color:#08140e;text-decoration:none;font-weight:900;letter-spacing:.8px;border:0;border-radius:4px}
-.play:hover{filter:brightness(1.08)}
-.play.gold{background:var(--gold);color:#211607}
-.note{margin-top:25px;color:#777;font:12px ui-monospace,monospace}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(1200px 600px at 10% -10%,color-mix(in srgb,var(--mint) 9%,transparent),transparent 60%),radial-gradient(900px 500px at 100% 0%,color-mix(in srgb,var(--gold) 7%,transparent),transparent 60%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select{font:inherit}
+:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
 .hidden{display:none!important}
-@media(max-width:1050px){.games{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:720px){.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.game{padding:19px 17px;min-height:235px}h2{font-size:20px}.wrap{width:calc(100% - 24px)}}
-@media(max-width:430px){.games{grid-template-columns:1fr 1fr}.game{padding:15px 13px;min-height:220px}.icon{font-size:35px}h2{font-size:17px}.desc{font-size:11px}}
-
-.controls{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:12px;margin:24px 0 18px}
-.controls input,.controls select{width:100%;background:#141414;border:1px solid #444;color:#f5f2ed;padding:14px 16px;border-radius:7px;font:inherit}
-.controls input:focus,.controls select:focus{outline:2px solid var(--mint);outline-offset:2px}
-.daily{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 23px;margin:22px 0 8px;border:1px solid #665b38;background:linear-gradient(110deg,#201d15,#171713);border-radius:10px}
-.daily-label{font:900 10px ui-monospace,monospace;letter-spacing:2px;color:var(--gold)}
-.daily h2{margin:5px 0;font-size:25px}.daily p{margin:0;color:#aaa;font:13px ui-monospace,monospace}
-.daily .play{min-width:150px;max-width:190px}
-.toplinks{display:flex;gap:10px;align-items:center}.toplinks button.back{background:transparent;font:inherit;cursor:pointer}
-@media(max-width:600px){.controls{grid-template-columns:1fr}.daily{align-items:flex-start;flex-direction:column}.daily .play{max-width:none;width:100%}.toplinks{flex-wrap:wrap;justify-content:flex-end}}
-
-
-/* Personal arcade tools */
-.player-hub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:26px 0 28px}
-.hub-panel{min-width:0;border:1px solid #343434;background:#101010;border-radius:10px;padding:18px}
-.hub-panel h2{font-size:21px;margin:0 0 6px}.hub-panel>p{color:#999;font:12px ui-monospace,monospace;margin:0 0 14px}
-.hub-list{display:grid;gap:8px}.hub-empty{color:#777;font:13px ui-monospace,monospace;padding:12px;border:1px dashed #383838;border-radius:7px}
-.hub-game{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;background:#171717;border:1px solid #303030;border-radius:7px;color:inherit;text-decoration:none}
-.hub-game:hover{border-color:var(--mint)}.hub-game strong{font-size:13px}.hub-game small{color:#999;font:11px ui-monospace,monospace}
-.hub-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.hub-input,.hub-select{min-width:0;background:#171717;border:1px solid #444;color:#f5f2ed;border-radius:6px;padding:10px 11px;font:13px system-ui,sans-serif}
-.hub-input:focus,.hub-select:focus{outline:2px solid var(--mint);outline-offset:2px}.hub-button{background:#83e6bd;color:#08140e;border:0;border-radius:6px;padding:10px 13px;font-weight:850;cursor:pointer}.hub-button.secondary{background:#242424;color:#eee;border:1px solid #444}
-.hub-form{display:flex;gap:8px;flex-wrap:wrap}.hub-form>*{flex:1}.hub-form button{flex:0 0 auto}
-.game-tools{display:flex;align-items:center;gap:7px;margin-top:10px}.favorite-toggle{background:#222;border:1px solid #444;border-radius:5px;color:#f2c46d;padding:7px 10px;cursor:pointer;font-size:13px}.favorite-toggle[aria-pressed=true]{background:#3a2d14;border-color:#8c6a2d}.collection-add{flex:1;min-width:0;background:#171717;color:#ddd;border:1px solid #444;border-radius:5px;padding:7px;font-size:12px}
-.record-row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 11px;border-bottom:1px solid #292929;font-size:13px}.record-row:last-child{border-bottom:0}.record-value{color:var(--mint);font-weight:850;font-variant-numeric:tabular-nums}
-.collection-block{border:1px solid #303030;border-radius:7px;padding:10px;margin-top:9px}.collection-heading{display:flex;justify-content:space-between;gap:10px;align-items:center}.collection-heading strong{font-size:13px}.collection-heading small{color:#888;font-size:11px}
-.collection-games{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.collection-games a{color:#b8f2d9;background:#1b2a24;padding:5px 8px;border-radius:5px;text-decoration:none;font-size:11px}
-@media(max-width:760px){.player-hub{grid-template-columns:1fr}.hub-panel{padding:15px}}
-
-#arcade-first-visit{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 0%,#263b39 0%,#101512 48%,#080909 100%);color:#f5f2ed}
-.arcade-welcome-card{width:min(680px,100%);padding:clamp(24px,5vw,42px);border:1px solid #ffffff24;border-radius:20px;background:#111715;box-shadow:0 24px 90px #0009}
-.arcade-welcome-card h1{font-size:clamp(38px,7vw,60px);margin:9px 0 8px}.arcade-welcome-intro{margin:0;color:#b5c2bc}
-.arcade-quick-tutorial{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:27px 0}
-.arcade-quick-tutorial>div{padding:15px;border:1px solid #34443d;border-radius:10px;background:#171f1b;display:flex;flex-direction:column;gap:7px}
-.arcade-quick-tutorial span{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#83e6bd;color:#08140e;font-weight:900}
-.arcade-quick-tutorial strong{font-size:14px}.arcade-quick-tutorial small{font-size:12px;line-height:1.45;color:#9ca9a2}
-#enter-arcade{width:100%;padding:15px;border:0;border-radius:7px;background:#83e6bd;color:#08140e;font-weight:950;letter-spacing:1px;cursor:pointer}
-#enter-arcade:hover{filter:brightness(1.08)}.arcade-welcome-foot{display:block;text-align:center;color:#77847d;font-size:11px;margin-top:14px}
-@media(max-width:560px){.arcade-quick-tutorial{grid-template-columns:1fr}.arcade-quick-tutorial>div{display:grid;grid-template-columns:30px 1fr;align-items:center;column-gap:9px}.arcade-quick-tutorial small{grid-column:2}}
-
-/* Simple sidebar navigation */
-.wrap{width:min(1600px,calc(100% - 40px));display:grid;grid-template-columns:218px minmax(0,1fr);column-gap:26px;align-items:start}
-.top{grid-column:2;grid-row:1;margin-bottom:22px}
-.arcade-sidebar{grid-column:1;grid-row:2;position:sticky;top:18px;align-self:start;display:flex;flex-direction:column;gap:5px;padding:14px 10px;border:1px solid #303030;border-radius:12px;background:#101010;min-height:calc(100vh - 40px)}
-.sidebar-heading{padding:8px 10px 5px;color:#7e8b84;font:900 10px ui-monospace,monospace;letter-spacing:1.8px}
-.side-subhead{margin-top:14px}
-.side-link{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:7px;color:#c9cec9;text-decoration:none;font-size:13px;font-weight:700;transition:background .15s,color .15s}
-.side-link span{width:19px;text-align:center;color:#83e6bd;font-size:16px}
-.side-link:hover,.side-link.active{background:#1b2922;color:#fff}
-.arcade-content{grid-column:2;grid-row:2;min-width:0}
-.arcade-page[hidden]{display:none!important}
-.arcade-page{min-width:0;animation:pageIn .16s ease-out}
-.page-heading{margin:0 0 22px}
-.page-heading h1{margin-top:7px}
-@keyframes pageIn{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-.arcade-page .player-hub{margin:0;grid-template-columns:1fr}
-.arcade-page .hub-panel{width:100%}
-.arcade-page .hero{margin-bottom:0}
-.arcade-page .daily{margin-top:0}
-.toplinks{gap:8px}
-@media(max-width:850px){
- .wrap{width:calc(100% - 24px);grid-template-columns:1fr;gap:12px}
- .top{grid-column:1;grid-row:1;margin-bottom:4px}
- .arcade-sidebar{grid-column:1;grid-row:2;position:sticky;top:0;z-index:50;min-height:0;flex-direction:row;align-items:center;overflow-x:auto;white-space:nowrap;padding:7px;border-radius:9px;gap:4px}
- .sidebar-heading{display:none}.side-link{flex:none;padding:9px 11px;font-size:12px}.side-link span{width:auto}
- .arcade-content{grid-column:1;grid-row:3}
+.wrap{width:min(1400px,calc(100% - 40px));margin:auto;padding:18px 0 64px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 0 18px}
+.mindspace-brand{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:850;letter-spacing:.3px}
+.mindspace-brand svg{width:34px;height:34px;flex:none;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--mint) 40%,transparent))}
+.mindspace-brand .brand-name{font-size:19px}
+.mindspace-brand .brand-tag{color:var(--mint);font-size:11px;letter-spacing:1.6px;margin-left:5px}
+.toplinks{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.back{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 70%,transparent);padding:8px 13px;border-radius:10px;text-decoration:none;color:var(--text);font-weight:650;font-size:13px;cursor:pointer;transition:border-color .15s,background .15s}
+.back:hover{border-color:color-mix(in srgb,var(--mint) 55%,var(--line))}
+.navbar{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--panel) 80%,transparent);width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none;margin-bottom:22px}
+.navbar::-webkit-scrollbar{display:none}
+.side-link{flex:none;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:9px;color:var(--muted);text-decoration:none;font-size:13px;font-weight:700;transition:background .15s,color .15s}
+.side-link span{color:var(--mint)}
+.side-link:hover{color:var(--text);background:color-mix(in srgb,var(--text) 6%,transparent)}
+.side-link.active{color:var(--text);background:color-mix(in srgb,var(--mint) 16%,transparent)}
+.eyebrow{font-size:11px;letter-spacing:2.5px;font-weight:850;color:var(--mint);text-transform:uppercase}
+.hero-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.hero{padding:26px 28px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(135deg,color-mix(in srgb,var(--mint) 10%,var(--panel)),var(--panel) 60%)}
+.hero h1{font-size:clamp(30px,4.4vw,48px);line-height:1.04;letter-spacing:-1.5px;margin:8px 0 10px}
+.hero p{margin:0;color:var(--muted);max-width:560px}
+.hero .tagline{color:var(--text);font-weight:650;margin-bottom:6px}
+.hero .back{margin-top:16px}
+.daily{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:24px 26px;border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));border-radius:var(--radius);background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 12%,var(--panel)),var(--panel) 70%)}
+.daily-label{font-weight:850;font-size:11px;letter-spacing:2.5px;color:var(--gold)}
+.daily h2{margin:6px 0 4px;font-size:26px;letter-spacing:-.5px;line-height:1.1}
+.daily p{margin:0;color:var(--muted);font-size:14px}
+.play{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;background:var(--mint);color:#08140e;text-decoration:none;font-weight:800;font-size:13px;letter-spacing:.3px;border-radius:10px;transition:filter .15s,transform .15s}
+.play:hover{filter:brightness(1.08)}
+.play:active{transform:scale(.97)}
+.play.gold{background:var(--gold);color:#211607}
+.daily .play{align-self:flex-start}
+.player-hub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 26px}
+.hub-panel{min-width:0;border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);padding:18px 20px}
+.hub-panel h2{font-size:17px;margin:0 0 3px;letter-spacing:-.2px}
+.hub-panel>p{color:var(--muted);font-size:13px;margin:0 0 14px}
+.hub-list{display:grid;gap:8px}
+.hub-empty{color:var(--muted);font-size:13px;padding:13px;border:1px dashed var(--line);border-radius:10px;text-align:center}
+.hub-game{display:flex;align-items:center;gap:12px;padding:9px 12px;background:color-mix(in srgb,var(--text) 4%,transparent);border:1px solid var(--line);border-radius:10px;color:inherit;text-decoration:none;transition:border-color .15s}
+.hub-game:hover{border-color:var(--mint)}
+.hub-game .hub-icon{font-size:20px;width:26px;text-align:center}
+.hub-game strong{font-size:13px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hub-game small{color:var(--muted);font-size:11px}
+.recent-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hub-form{display:flex;gap:8px;flex-wrap:wrap}
+.hub-form>*{flex:1 1 120px}
+.hub-form button{flex:0 0 auto}
+.hub-input,.hub-select{min-width:0;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:9px 11px;font-size:13px}
+.hub-button{background:var(--mint);color:#08140e;border:0;border-radius:9px;padding:9px 14px;font-weight:800;cursor:pointer;font-size:13px}
+.record-row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--line);font-size:13px}
+.record-row:last-child{border-bottom:0}
+.record-value{color:var(--mint);font-weight:800;font-variant-numeric:tabular-nums}
+.record-del{background:none;border:0;color:var(--muted);cursor:pointer;font-size:15px;padding:0 4px}
+.record-del:hover{color:var(--text)}
+.toolbar{position:sticky;top:0;z-index:40;margin:0 -20px 14px;padding:12px 20px 10px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+.toolbar.stuck{border-bottom-color:var(--line)}
+.controls{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:10px}
+.search-box{position:relative}
+.search-box svg{position:absolute;left:14px;top:50%;width:17px;height:17px;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search-box kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:600 11px ui-monospace,monospace;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.controls input,.controls select{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:12px 14px;border-radius:11px;font-size:14px}
+.controls input{padding-left:40px;padding-right:40px}
+.controls input::-webkit-search-cancel-button{display:none}
+.chips{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:6px 12px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;text-transform:capitalize;transition:all .15s}
+.chip b{font-weight:600;opacity:.6;margin-left:4px}
+.chip:hover{color:var(--text)}
+.chip[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#08140e}
+.note{color:var(--muted);font-size:12px;margin:0 0 12px}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
+.game{position:relative;min-width:0;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;transition:transform .16s,border-color .16s,box-shadow .16s}
+.game:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--mint) 50%,var(--line));box-shadow:0 12px 30px #0006}
+.game.featured{border-color:color-mix(in srgb,var(--gold) 35%,var(--line))}
+.icon{width:52px;height:52px;display:grid;place-items:center;font-size:28px;border-radius:14px;margin-bottom:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--mint) 18%,transparent),color-mix(in srgb,var(--gold) 12%,transparent))}
+.game h2{font-size:14px;line-height:1.25;letter-spacing:.4px;margin:0 0 6px;font-weight:800}
+.desc{color:var(--muted);font-size:12.5px;line-height:1.45;margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 14px}
+.tag{font-size:10px;font-weight:750;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);background:color-mix(in srgb,var(--text) 6%,transparent);padding:3px 7px;border-radius:6px}
+.tag.ext{color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.game .play{margin-top:auto;width:100%}
+.game .play::after{content:"";position:absolute;inset:0;border-radius:var(--radius)}
+.empty-state{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 10px;border:1px dashed var(--line);border-radius:var(--radius)}
+.empty-state button{margin-top:10px}
+#arcade-note{margin-top:28px;text-align:center}
+#arcade-first-visit{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:22px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);color:var(--text)}
+.arcade-welcome-card{width:min(640px,100%);padding:clamp(24px,5vw,40px);border:1px solid var(--line);border-radius:22px;background:var(--panel);box-shadow:0 24px 90px #0009}
+.arcade-welcome-card h1{font-size:clamp(34px,6vw,52px);letter-spacing:-1.5px;margin:8px 0 6px;line-height:1.05}
+.arcade-welcome-intro{margin:0;color:var(--muted)}
+.arcade-quick-tutorial{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0}
+.arcade-quick-tutorial>div{padding:14px;border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;gap:6px}
+.arcade-quick-tutorial span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:#08140e;font-weight:900;font-size:13px}
+.arcade-quick-tutorial strong{font-size:14px}
+.arcade-quick-tutorial small{font-size:12px;color:var(--muted)}
+#enter-arcade{width:100%;padding:14px;border:0;border-radius:11px;background:var(--mint);color:#08140e;font-weight:900;letter-spacing:1px;cursor:pointer}
+.arcade-welcome-foot{display:block;text-align:center;color:var(--muted);font-size:11px;margin-top:12px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(max-width:900px){.hero-row{grid-template-columns:1fr}.player-hub{grid-template-columns:1fr}}
+@media(max-width:620px){
+.wrap{width:calc(100% - 24px)}
+.toolbar{margin:0 -12px 12px;padding:10px 12px 8px}
+.top{flex-direction:column;align-items:flex-start;gap:10px}
+.toplinks{justify-content:flex-start}
+.hero,.daily{padding:20px}
+.controls{grid-template-columns:1fr 112px}
+.search-box kbd{display:none}
+.controls input{padding-right:14px}
+.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.game{padding:13px}
+.icon{width:44px;height:44px;font-size:24px;margin-bottom:10px}
+.desc{-webkit-line-clamp:2}
+.tags{display:none}
+.recent-row{grid-template-columns:1fr 1fr}
+.arcade-quick-tutorial{grid-template-columns:1fr}
 }
-@media(max-width:520px){.top{align-items:flex-start;flex-direction:column}.toplinks{width:100%;justify-content:flex-start}.arcade-sidebar{margin:0 -2px}}
 
 /* Privacy controls */
 body.distance-privacy .arcade-content,
-body.distance-privacy .arcade-sidebar,
+body.distance-privacy .navbar,
 body.distance-privacy .top{filter:brightness(.68) contrast(.72) saturate(.62) blur(.55px)}
 #privacy-settings{position:fixed;z-index:10000;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:20px}
 #privacy-settings.open{display:flex}
@@ -125,16 +156,6 @@ body.tab-away #away-cover{display:flex}
 .mindspace-brand svg{width:32px;height:32px;flex:none;filter:drop-shadow(0 0 7px #3ef0d055)}
 .mindspace-brand .brand-name{font-size:18px}.mindspace-brand .brand-tag{color:var(--mint);font-size:11px;letter-spacing:1.4px;margin-left:4px}
 
-/* Consolidated arcade overview. */
-.hub-panel#favourite-games,.hub-panel#game-collections{display:none!important}
-.favorite-toggle,.collection-add{display:none!important}
-.arcade-sidebar .side-subhead{display:none}
-/* Ensure the full Overview can scroll vertically through every game card. */
-html,body{height:auto!important;min-height:100%;overflow-y:auto!important;overflow-x:hidden!important}
-.wrap{height:auto!important;min-height:100vh;overflow:visible!important;align-items:start}
-.arcade-content,.arcade-page,#all-games{height:auto!important;max-height:none!important;min-height:0;overflow:visible!important}
-#all-games{padding-bottom:32px}
-.arcade-sidebar{max-height:calc(100vh - 36px)}
 </style>
 <script type="module">import {applyTheme} from "./player-system.js";applyTheme();</script><script src="mindspace-lock.js" defer></script>
 </head>
@@ -143,136 +164,111 @@ html,body{height:auto!important;min-height:100%;overflow-y:auto!important;overfl
 <div class="arcade-quick-tutorial"><div><span>1</span><strong>Find a game</strong><small>Use the search bar or genre filter.</small></div><div><span>2</span><strong>Press Play</strong><small>Choose a game card to launch it.</small></div><div><span>3</span><strong>Find your next game</strong><small>Browse the library and jump straight in.</small></div></div>
 <button type="button" id="enter-arcade">LET'S PLAY <span aria-hidden="true">→</span></button><small class="arcade-welcome-foot">This quick guide only appears the first time you visit on this browser.</small></div></section><main class="wrap">
 <header class="top"><a class="mindspace-brand" href="./" aria-label="Mindspace home"><svg viewBox="0 0 64 64" role="img" aria-label="Mindspace logo"><circle cx="32" cy="32" r="26" fill="none" stroke="#3ef0d0" stroke-width="1.5"/><path d="M15 45V19L32 34 49 19V45" fill="none" stroke="#eef3ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="51" cy="12" r="3.5" fill="#3ef0d0"/></svg><span class="brand-name">mindspace <span class="brand-tag">✳ ARCADE</span></span></a><nav class="toplinks"><button class="back" id="blank-launch" type="button" hidden>↗ Open blank tab</button><button class="back" id="tab-privacy" type="button">⌘ Tab privacy</button><a class="back hidden" id="admin-access" href="./admin.html">Manage access</a></nav></header>
-<aside class="arcade-sidebar" aria-label="Arcade navigation">
-  <div class="sidebar-heading">MINDSPACE</div>
-  <a class="side-link active" href="#overview" data-page="overview"><span>⌂</span> Overview</a>
-  <a class="side-link" href="./shop.html"><span>🛍</span> Shop</a>
-</aside>
+<nav class="navbar" aria-label="Mindspace sections"><a class="side-link active" href="./arcade.html" aria-current="page"><span>⌂</span> Games</a><a class="side-link" href="./chat.html"><span>💬</span> Chat</a><a class="side-link" href="./shop.html"><span>🛍</span> Shop</a><a class="side-link" href="./whats-new.html"><span>✦</span> What's new</a><a class="side-link" href="./account.html"><span>👤</span> Account</a></nav>
 <div class="arcade-content">
+<div class="hero-row">
 <section class="hero" id="arcade-home"><div class="eyebrow">THE SECRET SIDE QUEST</div><h1>Pick your game.</h1><p class="tagline">Bigger than FlashOS, better than Studydesk.</p><p>Big games, tiny games, racing, puzzles and city-building. Choose a tile and jump in.</p></section>
 <section class="daily" id="daily-feature"><div><div class="daily-label">✦ GAME OF THE DAY</div><h2 id="daily-title">Choosing today’s game…</h2><p id="daily-desc">A fresh pick from the Mindspace arcade.</p></div><a class="play gold" id="daily-link" href="./arcade-pro/">PLAY TODAY’S PICK ↗</a></section>
-
+</div>
 <section class="player-hub" id="player-hub" aria-label="Your personal arcade">
- <div class="hub-panel" id="recent-games"><h2>🕹️ Recently Played</h2><p>Your latest six games, ready to jump back into.</p><div class="hub-list" id="recently-played-list"><div class="hub-empty">Your recently played games will appear here.</div></div></div>
- <div class="hub-panel" id="favourite-games"><h2>⭐ Favourite Games</h2><p>Star games below to build your own quick-access list.</p><div class="hub-list" id="favourite-games-list"><div class="hub-empty">You haven't favourited any games yet.</div></div></div>
- <div class="hub-panel" id="personal-records"><h2>🏆 Personal Records</h2><p>Keep your best scores, distances or times on this device.</p><form class="hub-form" id="personal-record-form"><select class="hub-select" id="record-game" aria-label="Choose a game" required><option value="">Choose a game…</option></select><input class="hub-input" id="record-value" type="number" min="0" step="any" placeholder="Your record" aria-label="Record value" required><input class="hub-input" id="record-unit" type="text" maxlength="16" placeholder="Unit (e.g. points)" aria-label="Record unit"><button class="hub-button" type="submit">Save record</button></form><div class="hub-list" id="personal-record-list" style="margin-top:12px"><div class="hub-empty">No personal records saved yet.</div></div><small style="display:block;color:#777;margin-top:8px;font-size:11px">Records are entered by you. Automatic score capture depends on each game's code.</small></div>
- <div class="hub-panel" id="game-collections"><h2>🗂️ Game Collections</h2><p>Make your own playlists of games, such as Racing, Favourites or Play with Friends.</p><form class="hub-form" id="collection-form"><input class="hub-input" id="collection-name" type="text" maxlength="28" placeholder="New collection name" aria-label="New collection name" required><button class="hub-button" type="submit">Create collection</button></form><div class="hub-list" id="game-collections-list" style="margin-top:10px"><div class="hub-empty">Create a collection, then add games using the menus on each game card.</div></div></div>
+<div class="hub-panel" id="recent-games"><h2>🕹️ Jump back in</h2><p>Your last six games on this device.</p><div class="hub-list recent-row" id="recently-played-list"><div class="hub-empty" style="grid-column:1/-1">Games you play will show up here.</div></div></div>
+<div class="hub-panel" id="personal-records"><h2>🏆 Personal records</h2><p>Brag-worthy scores, saved on this device.</p><form class="hub-form" id="personal-record-form"><select class="hub-select" id="record-game" aria-label="Choose a game" required><option value="">Choose a game…</option></select><input class="hub-input" id="record-value" type="number" min="0" step="any" placeholder="Score" aria-label="Record value" required><input class="hub-input" id="record-unit" type="text" maxlength="16" placeholder="Unit (points, m…)" aria-label="Record unit"><button class="hub-button" type="submit">Save</button></form><div class="hub-list" id="personal-record-list" style="margin-top:10px"></div></div>
 </section>
-
-<div class="controls"><input id="game-search" type="search" placeholder="Search games by name or description…" aria-label="Search games"><select id="genre-filter" aria-label="Filter games by genre"><option value="all">All genres</option><option value="action">Action</option><option value="arcade">Arcade</option><option value="puzzle">Puzzle</option><option value="racing">Racing</option><option value="simulation">Simulation</option><option value="sports">Sports</option><option value="strategy">Strategy</option><option value="idle">Idle</option></select></div>
+<div class="toolbar" id="toolbar"><div class="controls"><label class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="game-search" type="search" placeholder="Search games…" aria-label="Search games" autocomplete="off"><kbd>/</kbd></label><select id="game-sort" aria-label="Sort games"><option value="default">Featured</option><option value="az">A to Z</option><option value="za">Z to A</option></select></div><div class="chips" id="genre-chips" role="group" aria-label="Filter by genre"></div></div>
 <p id="results-count" class="note" aria-live="polite">Showing all games</p>
 <section class="games" id="all-games">
-<article class="game" data-genres="arcade action"><div class="icon">☄️</div><h2>ASTEROIDS INFINITY</h2><p class="desc">Pilot your ship, blast asteroids and survive waves of enemies.</p><a class="play" href="./arcade-pro/libre-arcade/asteroids-infinity/public/">PLAY ASTEROIDS INFINITY ↗</a></article>
-<article class="game" data-genres="arcade action"><div class="icon">💣</div><h2>BOMBER</h2><p class="desc">Drop bombs, clear the board and master the timing.</p><a class="play" href="./arcade-pro/libre-arcade/bomber/public/">PLAY BOMBER ↗</a></article>
-<article class="game" data-genres="arcade puzzle"><div class="icon">🧩</div><h2>NETRIS</h2><p class="desc">A faithful, classic falling-block challenge with a relentless pace.</p><a class="play" href="./arcade-pro/libre-arcade/netris/public/">PLAY NETRIS ↗</a></article>
-<article class="game" data-genres="arcade action"><div class="icon">👾</div><h2>SPACE INVADERS</h2><p class="desc">Defend Earth from waves of descending alien invaders.</p><a class="play" href="./arcade-pro/libre-arcade/space-invaders/public/">PLAY SPACE INVADERS ↗</a></article>
-
-<article class="game" data-genres="puzzle"><div class="icon">🧩</div><h2>LABYRINTH</h2><p class="desc">Find your way through randomly generated mazes. Choose your difficulty and beat the clock.</p><a class="play" href="./arcade-pro/open-games/labyrinth/">PLAY LABYRINTH ↗</a></article>
-<article class="game" data-genres="arcade puzzle"><div class="icon">🟦</div><h2>BLOCKS</h2><p class="desc">A polished falling-block puzzle. Rotate pieces, clear lines and chase a high score.</p><a class="play" href="./arcade-pro/open-games/blocks/">PLAY BLOCKS ↗</a></article>
-
-<article class="game" data-genres="arcade classic"><div class="icon">🐍</div><h2>SNAKE</h2><p class="desc">Classic grid snake. Eat, grow and avoid your own tail.</p><a class="play" href="./arcade-pro/arcadia/snake/">PLAY SNAKE ↗</a></article>
-<article class="game" data-genres="arcade puzzle"><div class="icon">🧱</div><h2>TETRIS</h2><p class="desc">Stack falling blocks and clear complete lines.</p><a class="play" href="./arcade-pro/arcadia/tetris/">PLAY TETRIS ↗</a></article>
-<article class="game" data-genres="puzzle strategy"><div class="icon">💣</div><h2>MINESWEEPER</h2><p class="desc">Clear the board without triggering a mine.</p><a class="play" href="./arcade-pro/arcadia/minesweeper/">PLAY MINESWEEPER ↗</a></article>
-<article class="game" data-genres="puzzle"><div class="icon">🔤</div><h2>WORD HUNT</h2><p class="desc">Guess the hidden five-letter word in six tries.</p><a class="play" href="./arcade-pro/arcadia/word-hunt/">PLAY WORD HUNT ↗</a></article>
-<article class="game" data-genres="idle"><div class="icon">🍪</div><h2>COOKIE CLICKER</h2><p class="desc">Bake cookies, buy upgrades and automate production.</p><a class="play" href="./arcade-pro/arcadia/cookie-clicker/">PLAY COOKIE CLICKER ↗</a></article>
-<article class="game" data-genres="arcade"><div class="icon">🧱</div><h2>BREAKOUT</h2><p class="desc">Bounce the ball and smash every brick.</p><a class="play" href="./arcade-pro/arcadia/breakout/">PLAY BREAKOUT ↗</a></article>
-<article class="game" data-genres="sports arcade"><div class="icon">🏓</div><h2>PONG</h2><p class="desc">Challenge the computer in the classic paddle game.</p><a class="play" href="./arcade-pro/arcadia/pong/">PLAY PONG ↗</a></article>
-<article class="game" data-genres="puzzle"><div class="icon">🧠</div><h2>MEMORY MATCH</h2><p class="desc">Flip cards and find every matching pair.</p><a class="play" href="./arcade-pro/arcadia/memory-match/">PLAY MEMORY MATCH ↗</a></article>
-<article class="game" data-genres="puzzle"><div class="icon">🔢</div><h2>15 PUZZLE</h2><p class="desc">Slide numbered tiles into the correct order.</p><a class="play" href="./arcade-pro/arcadia/sliding-puzzle/">PLAY 15 PUZZLE ↗</a></article>
-<article class="game" data-genres="puzzle"><div class="icon">🔢</div><h2>SUDOKU</h2><p class="desc">Fill the grid with numbers without repeating them.</p><a class="play" href="./arcade-pro/arcadia/sudoku/">PLAY SUDOKU ↗</a></article>
-<article class="game" data-genres="strategy"><div class="icon">⭕</div><h2>TIC-TAC-TOE</h2><p class="desc">Play noughts and crosses against an AI opponent.</p><a class="play" href="./arcade-pro/arcadia/tic-tac-toe/">PLAY TIC-TAC-TOE ↗</a></article>
-<article class="game" data-genres="arcade puzzle"><div class="icon">🎨</div><h2>SIMON</h2><p class="desc">Remember and repeat the growing colour sequence.</p><a class="play" href="./arcade-pro/arcadia/simon/">PLAY SIMON ↗</a></article>
-<article class="game" data-genres="arcade"><div class="icon">🔨</div><h2>WHACK-A-MOLE</h2><p class="desc">Hit as many moles as you can before time runs out.</p><a class="play" href="./arcade-pro/arcadia/whack-a-mole/">PLAY WHACK-A-MOLE ↗</a></article>
-<article class="game" data-genres="action"><div class="icon">🎯</div><h2>AIM TRAINER</h2><p class="desc">Test your speed and accuracy against moving targets.</p><a class="play" href="./arcade-pro/arcadia/aim-trainer/">PLAY AIM TRAINER ↗</a></article>
-<article class="game" data-genres="arcade"><div class="icon">⚡</div><h2>REACTION TIME</h2><p class="desc">Measure how quickly you react when the screen changes.</p><a class="play" href="./arcade-pro/arcadia/reaction-time/">PLAY REACTION TIME ↗</a></article>
-<article class="game" data-genres="arcade"><div class="icon">🦘</div><h2>DOODLE JUMP</h2><p class="desc">Bounce upwards, land on platforms and avoid falling.</p><a class="play" href="./arcade-pro/arcadia/doodle-jump/">PLAY DOODLE JUMP ↗</a></article>
-<article class="game" data-genres="arcade action"><div class="icon">🚀</div><h2>RUN 3</h2><p class="desc">Run through a space tunnel, jump gaps and dodge obstacles.</p><a class="play" href="./arcade-pro/arcadia/run-3/">PLAY RUN 3 ↗</a></article>
-<article class="game" data-genres="arcade action"><div class="icon">🐍</div><h2>SLITHER</h2><p class="desc">Grow your snake and outlast the arena opponents.</p><a class="play" href="./arcade-pro/arcadia/slither/">PLAY SLITHER ↗</a></article>
-<article class="game" data-genres="arcade"><div class="icon">🌀</div><h2>HELIX JUMP</h2><p class="desc">Rotate the tower and guide the ball through the gaps.</p><a class="play" href="./arcade-pro/arcadia/helix-jump/">PLAY HELIX JUMP ↗</a></article>
-
-<article class="game" data-genres="idle simulation"><div class="icon">⚛️</div><h2>PARTICLE CLICKER</h2><p class="desc">Build a particle physics research lab, discover particles and grow your scientific reputation.</p><a class="play gold" href="./arcade-pro/particle-clicker/">PLAY PARTICLE CLICKER ↗</a></article>
-
-
-<article class="game" data-genres="racing action arcade"><div class="icon">🚔</div><h2>SMASHY ROAD</h2><p class="desc">First-person blocky driving. Escape the cops, collect coins and unlock new cars.</p><a class="play" href="./smashy-road-first-person.html">PLAY SMASHY ROAD ↗</a></article>
-
-<article class="game" data-genres="adventure rpg strategy"><div class="icon">🔴</div><h2>POKÉMON RED</h2><p class="desc">Play the complete classic Kanto adventure in your browser. Catch Pokémon, challenge eight gyms and take on the Elite Four.</p><a class="play gold" href="https://brandeispatrick.github.io/pokemon-red-web/" target="_blank" rel="noopener noreferrer">PLAY POKÉMON RED ↗</a></article>
-<article class="game" data-genres="action arcade"><div class="icon">🥚</div><h2>SHELL SHOCKERS</h2><p class="desc">An online multiplayer egg-themed FPS. Choose your weapon, join a match and battle players worldwide.</p><a class="play gold" href="https://shellshockers.io/" target="_blank" rel="noopener noreferrer">PLAY SHELL SHOCKERS ↗</a></article>
-<article class="game" data-genres="arcade action sports"><div class="icon">🏂</div><h2>SNOW RIDER 3D</h2><p class="desc">Swerve around trees and rocks, collect gifts and see how far you can make it down the slope.</p><a class="play gold" href="./arcade-pro/snow-rider/">PLAY SNOW RIDER 3D ↗</a></article>
-<article class="game" data-genres="sports racing action"><div class="icon">🚵</div><h2>MUDRIDER</h2><p class="desc">A 3D mountain bike game. Ride downhill trails, skills parks and city stairs, pull tricks and tune your rider in the garage.</p><a class="play gold" href="./arcade-pro/mudrider/">PLAY MUDRIDER ↗</a></article>
-<article class="game" data-genres="sports action"><div class="icon">⛷️</div><h2>SKI FRENZY</h2><p class="desc">Escape the avalanche and pull off tricks in the original Ski Frenzy game.</p><a class="play gold" href="./arcade-pro/ski-frenzy/">PLAY SKI FRENZY ↗</a></article>
-<article class="game" data-genres="arcade action"><div class="icon">🐔</div><h2>CROSSY ROAD</h2><p class="desc">Hop across busy roads, rivers and railway tracks in the original 3D Crossy Road game.</p><a class="play gold" href="./arcade-pro/crossy-road/">PLAY CROSSY ROAD ↗</a></article>
-
-
-
-<article class="game" data-genres="sports arcade"><div class="icon">🏄</div><h2>EDGE SURF</h2><p class="desc">Ride the waves, dodge obstacles and escape the Kraken in Microsoft Edge’s Surf game.</p><a class="play gold" href="./arcade-pro/edge-surf/">PLAY EDGE SURF ↗</a></article>
-<article class="game" data-genres="arcade puzzle"><div class="icon">🌀</div><h2>ASTRAY</h2><p class="desc">Roll a ball through increasingly tricky 3D mazes using physics and careful steering.</p><a class="play" href="./arcade-pro/astray/">PLAY ASTRAY ↗</a></article>
-<article class="game" data-genres="arcade action"><div class="icon">🌟</div><h2>STARSTRUCK</h2><p class="desc">Pilot a comet, chain star combos, dodge asteroids and chase a new high score.</p><a class="play gold" href="./arcade-pro/starstruck/">PLAY STARSTRUCK ↗</a></article>
-<article class="game" data-genres="arcade action"><div class="icon">🍃</div><h2>SPROUT RUNNER</h2><p class="desc">A colourful side-scrolling platformer. Jump gaps, stomp enemies, collect coins and reach the flag.</p><a class="play gold" href="./arcade-pro/sprout-runner/">PLAY SPROUT RUNNER ↗</a></article>
-<article class="game" data-genres="arcade"><div class="icon">🎮</div><h2>CLASSIC ARCADE</h2><p class="desc">Pong, Snake, Tetris, Flappy Bird and more quick-fire favourites.</p><a class="play" href="./arcade-pro/">PLAY ARCADE ↗</a></article>
-<article class="game" data-genres="racing"><div class="icon">🏎️</div><h2>LIBRECORSA</h2><p class="desc">A full 3D racing experience with cars, circuits and driving.</p><a class="play gold" href="./arcade-pro/librecorsa/">PLAY LIBRECORSA ↗</a></article>
-<article class="game" data-genres="sports arcade"><div class="icon">🎱</div><h2>8-BALL POOL</h2><p class="desc">A polished pool challenge with realistic ball physics, CPU opponents and four difficulty levels.</p><a class="play gold" href="./arcade-pro/8-ball-pool/">PLAY 8-BALL POOL ↗</a></article>
-<article class="game" data-genres="sports action arcade"><div class="icon">🤼</div><h2>GRABSHIFT</h2><p class="desc">A physics brawler. Grab rivals, swing from the arena and battle bots or a friend in local multiplayer.</p><a class="play gold" href="./arcade-pro/grabshift/">PLAY GRABSHIFT ↗</a></article>
-<article class="game" data-genres="sports arcade"><div class="icon">⚽</div><h2>SOCCER RANDOM</h2><p class="desc">Fast, chaotic two-player soccer matches. Jump, kick and score.</p><a class="play gold" href="./arcade-pro/soccer-random/">PLAY SOCCER RANDOM ↗</a></article>
-<article class="game" data-genres="sports action"><div class="icon">⚽</div><h2>WEB SOCCER</h2><p class="desc">A retro-style football match with CPU opponents, local two-player mode, custom formations and gamepad support.</p><a class="play gold" href="./arcade-pro/websoccer/">PLAY WEB SOCCER ↗</a></article>
-<article class="game" data-genres="sports action"><div class="icon">🏆</div><h2>WORLD CUP 2026</h2><p class="desc">A FIFA-style 11v11 football game with 48 national teams. This version opens the creator-hosted demo.</p><a class="play gold" href="https://worldcup2026.modelence.ai/" target="_blank" rel="noopener noreferrer">PLAY WORLD CUP 2026 ↗</a></article>
-<article class="game" data-genres="sports strategy simulation"><div class="icon">🌍</div><h2>7–0 WORLD CUP DRAFT</h2><p class="desc">Draft a World Cup dream team, choose your formation and try to win seven knockout matches in a row. Browser game.</p><a class="play gold" href="https://7-0game.com/" target="_blank" rel="noopener noreferrer">PLAY 7–0 ↗</a></article>
-<article class="game" data-genres="sports strategy simulation"><div class="icon">📋</div><h2>OPENFOOT MANAGER</h2><p class="desc">Run a football club: build your squad, set tactics, handle transfers, training and finances. Official desktop download required.</p><a class="play gold" href="https://www.openfootmanager.com/" target="_blank" rel="noopener noreferrer">GET OPENFOOT MANAGER ↗</a></article>
-
-
-<article class="game" data-genres="sports arcade"><div class="icon">🏀</div><h2>BASKET RANDOM</h2><p class="desc">A silly, fast-paced basketball showdown with unpredictable shots and bounces.</p><a class="play gold" href="./arcade-pro/basket-random/">PLAY BASKET RANDOM ↗</a></article>
-<article class="game" data-genres="sports arcade"><div class="icon">🥊</div><h2>BOXING RANDOM</h2><p class="desc">A wild two-player boxing game. Throw punches and try to stay on your feet.</p><a class="play gold" href="./arcade-pro/boxing-random/">PLAY BOXING RANDOM ↗</a></article>
-<article class="game" data-genres="sports arcade"><div class="icon">🏐</div><h2>VOLLEY RANDOM</h2><p class="desc">A quick-fire volleyball game with unpredictable rallies and two-player action.</p><a class="play gold" href="./arcade-pro/volley-random/">PLAY VOLLEY RANDOM ↗</a></article>
-<article class="game" data-genres="simulation"><div class="icon">✈️</div><h2>F-15 FLIGHT SIM</h2><p class="desc">Climb into the cockpit and take a fighter jet into the skies.</p><a class="play" href="./arcade-pro/f15-flight-sim/">PLAY FLIGHT SIM ↗</a></article>
-<article class="game" data-genres="simulation strategy"><div class="icon">🚇</div><h2>MINI METRO</h2><p class="desc">Draw railway lines, connect stations and keep a growing city moving.</p><a class="play" href="./mini-metro.html">PLAY MINI METRO ↗</a></article>
-<article class="game" data-genres="simulation strategy"><div class="icon">🚗</div><h2>TINY TRAFFIC TOWN</h2><p class="desc">A Mini Motorways-style traffic puzzle. Connect colourful homes and businesses, then beat the gridlock.</p><a class="play gold" href="./tiny-traffic-town.html">PLAY TRAFFIC TOWN ↗</a></article>
-<article class="game" data-genres="arcade"><div class="icon">👾</div><h2>PAC-MAN</h2><p class="desc">Four maps, clever ghost personalities, daily challenges and arcade-style maze runs.</p><a class="play gold" href="./arcade-pro/pacman/">PLAY PAC-MAN ↗</a></article>
-<article class="game" data-genres="puzzle"><div class="icon">🔢</div><h2>2048</h2><p class="desc">Slide, combine and chain number tiles. Reach 2048 without filling the board.</p><a class="play" href="./arcade-pro/2048/">PLAY 2048 ↗</a></article>
-<article class="game" data-genres="arcade action"><div class="icon">🦖</div><h2>T-REX RUNNER</h2><p class="desc">The classic endless desert dash. Jump cacti, duck under birds and chase a new high score.</p><a class="play gold" href="./arcade-pro/trex-runner/">PLAY T-REX ↗</a></article>
-<article class="game" data-genres="puzzle"><div class="icon">⬡</div><h2>HEXTRIS</h2><p class="desc">Rotate a hexagon to catch falling coloured blocks. Match colours, clear combos and survive the rising stack.</p><a class="play" href="./arcade-pro/hextris/">PLAY HEXTRIS ↗</a></article>
-<article class="game" data-genres="arcade action"><div class="icon">⛷️</div><h2>SKIFREE</h2><p class="desc">Ski down an endless mountain, dodge trees and rocks, and try to outrun the monster.</p><a class="play gold" href="./arcade-pro/skifree/">PLAY SKIFREE ↗</a></article>
-<article class="game" data-genres="arcade simulation"><div class="icon">🕳️</div><h2>SNACK HOLE</h2><p class="desc">Control a hungry hole in a colourful 3D city. Swallow bigger objects, earn upgrades and grow into a world-eating void.</p><a class="play" href="./arcade-pro/snack-hole/">PLAY SNACK HOLE ↗</a></article>
-<article class="game" data-genres="arcade action"><div class="icon">🔴</div><h2>SLOPE</h2><p class="desc">Steer a rolling ball down an endless neon track. Dodge red blocks, collect cyan orbs and beat your distance record.</p><a class="play gold" href="./arcade-pro/slope/">PLAY SLOPE ↗</a></article>
-<article class="game" data-genres="action"><div class="icon">🥊</div><h2>MK FIGHTER</h2><p class="desc">A retro arcade fighting game. Challenge a friend in local two-player combat with animated fighters.</p><a class="play gold" href="./arcade-pro/mk-fighter/">PLAY MK FIGHTER ↗</a></article>
-<article class="game" data-genres="strategy puzzle"><div class="icon">🔴</div><h2>CONNECT FOUR</h2><p class="desc">A polished strategy classic. Play the computer or challenge a friend on the same screen.</p><a class="play" href="./connect-four.html">PLAY CONNECT FOUR ↗</a></article>
-
-<article class="game" data-genres="idle puzzle strategy"><div class="icon">🌗</div><h2>GRIDLAND</h2><p class="desc">Match resources by day, build your settlement and survive the monsters that arrive after dark.</p><a class="play gold" href="./arcade-pro/gridland/">PLAY GRIDLAND ↗</a></article>
-<article class="game" data-genres="idle simulation strategy"><div class="icon">⌛</div><h2>PROGRESS KNIGHT</h2><p class="desc">Start with nothing, build skills and careers, manage your lifespan and rise through repeated lives.</p><a class="play" href="./arcade-pro/progress-knight/">PLAY PROGRESS KNIGHT ↗</a></article>
-<article class="game" data-genres="simulation strategy"><div class="icon">⛷️</div><h2>SLOPER</h2><p class="desc">Design a mountain ski resort. Draw downhill runs, build lifts, manage guests and keep the slopes running until dusk.</p><a class="play gold" href="./arcade-pro/sloper/">PLAY SLOPER ↗</a></article>
-<article class="game" data-genres="simulation strategy"><div class="icon">🚦</div><h2>TRAFFIC LANE</h2><p class="desc">Build roads across a growing city, connect matching homes and shops, and stop traffic rings from filling.</p><a class="play" href="./arcade-pro/traffic-lane/">PLAY TRAFFIC LANE ↗</a></article>
-<article class="game" data-genres="idle strategy"><div class="icon">🧬</div><h2>TRIMPS</h2><p class="desc">Build a growing army, explore dangerous zones, unlock upgrades and push further in this deep idle strategy game.</p><a class="play gold" href="./arcade-pro/trimps/">PLAY TRIMPS ↗</a></article>
-<article class="game" data-genres="idle adventure"><div class="icon">🦈</div><h2>SHARK GAME</h2><p class="desc">Start with a tiny aquatic world, gather resources, discover new places and grow your shark-filled ecosystem.</p><a class="play" href="./arcade-pro/shark-game/">PLAY SHARK GAME ↗</a></article>
-<article class="game" data-genres="chat"><div class="icon">💬</div><h2>MINDSPACE CHAT</h2><p class="desc">Private chat rooms. Create a room, share its secret join code and talk with friends.</p><a class="play gold" href="./chat.html">OPEN CHAT ↗</a></article>
-<article class="game" data-genres="simulation strategy"><div class="icon">🏙️</div><h2>3D.CITY</h2><p class="desc">Build and manage a living 3D city in your browser, inspired by classic city simulators.</p><a class="play gold" href="./arcade-pro/3d-city/index.html">BUILD YOUR CITY ↗</a></article>
-<article class="game" data-genres="arcade puzzle"><div class="icon">🧱</div><h2>STACK</h2><p class="desc">Build the tallest tower you can. Time each moving block perfectly or watch your tower get narrower.</p><a class="play gold" href="./arcade-pro/stack/">PLAY STACK ↗</a></article>
-
-
-<article class="game" data-genres="action arcade"><div class="icon">🏹</div><h2>RAGDOLL ARCHERS</h2><p class="desc">Take aim, loose your arrows and outshoot the floppy-limbed competition in this physics-based archery duel.</p><a class="play gold" href="./arcade-pro/ragdoll-archers/">PLAY RAGDOLL ARCHERS ↗</a></article>
-<article class="game" data-genres="action arcade"><div class="icon">😈</div><h2>FABLEDEVIL</h2><p class="desc">A trap-filled rage platformer with 30 handcrafted levels, fake floors, surprise spikes and instant retries.</p><a class="play gold" href="./arcade-pro/fabledevil/">PLAY FABLEDEVIL ↗</a></article>
-<article class="game" data-genres="action puzzle"><div class="icon">🧲</div><h2>GRAVITY FORGE</h2><p class="desc">Bend gravity in four directions, dodge deadly hazards and escape through 22 handcrafted levels.</p><a class="play gold" href="./arcade-pro/gravity-forge/">PLAY GRAVITY FORGE ↗</a></article>
-<article class="game" data-genres="action"><div class="icon">👑</div><h2>PIXEL PRINCESS</h2><p class="desc">Explore six themed worlds, defeat enemies, unlock outfits and face a multi-phase final boss.</p><a class="play gold" href="./arcade-pro/pixel-princess/">PLAY PIXEL PRINCESS ↗</a></article>
-<article class="game" data-genres="arcade"><div class="icon">🐤</div><h2>FLAPPY BIRD-REMADE</h2><p class="desc">A 3D flapping challenge. Fly between pipes, beat your best score and switch camera views.</p><a class="play" href="./arcade-pro/flappy-bird-remade/">PLAY FLAPPY BIRD-REMADE ↗</a></article>
-<article class="game" data-genres="action"><div class="icon">🥊</div><h2>STREET CRIME</h2><p class="desc">A classic side-scrolling beat ’em up. Punch, kick, block and fight through enemy waves and boss encounters.</p><a class="play gold" href="./arcade-pro/street-crime/">PLAY STREET CRIME ↗</a></article>
-<article class="game" data-genres="action puzzle"><div class="icon">😈</div><h2>LEVEL DEVIL</h2><p class="desc">A deceptively tricky platformer packed with surprise traps, disappearing floors and precision jumps.</p><a class="play gold" href="./arcade-pro/solus-level-devil/">PLAY LEVEL DEVIL ↗</a></article>
-<article class="game" data-genres="arcade action"><div class="icon">🟩</div><h2>GEOMETRY DASH</h2><p class="desc">Jump, fly and flip through rhythm-based obstacle courses in this browser port.</p><a class="play gold" href="./arcade-pro/solus-geometry-dash/">PLAY GEOMETRY DASH ↗</a></article>
-<article class="game" data-genres="arcade action"><div class="icon">🌊</div><h2>GEOMETRY WAVES</h2><p class="desc">Steer the wave through neon zig-zag corridors and dodge every spike in this one-tap rhythm challenge.</p><a class="play gold" href="./arcade-pro/geometry-waves/">PLAY GEOMETRY WAVES ↗</a></article>
-<article class="game" data-genres="sports action"><div class="icon">🏍️</div><h2>MOTO X3M WINTER</h2><p class="desc">Race a dirt bike through snowy stunt tracks, land flips for time bonuses and beat every frozen level.</p><a class="play gold" href="./arcade-pro/moto-x3m-winter/">PLAY MOTO X3M WINTER ↗</a></article>
-<article class="game" data-genres="sports action"><div class="icon">🏈</div><h2>FOOTBALL BROS</h2><p class="desc">Pick a team and play fast pixel-art American football against the CPU, a friend or online opponents.</p><a class="play gold" href="./arcade-pro/football-bros/">PLAY FOOTBALL BROS ↗</a></article>
-<article class="game" data-genres="arcade action"><div class="icon">🐔</div><h2>CROSSY ROAD</h2><p class="desc">Hop across busy roads, rivers and railway tracks. How far can you get?</p><a class="play gold" href="./arcade-pro/solus-crossy-road/">PLAY CROSSY ROAD ↗</a></article>
-<article class="game" data-genres="racing arcade"><div class="icon">🏎️</div><h2>POLYTRACK</h2><p class="desc">Build, race and master fast 3D tracks in this low-poly racing game.</p><a class="play gold" href="./arcade-pro/solus-polytrack/">PLAY POLYTRACK ↗</a></article>
-<article class="game" data-genres="racing arcade"><div class="icon">🔺</div><h2>SLOPE 3</h2><p class="desc">Race down an endless neon slope, dodge obstacles and try to beat your high score.</p><a class="play gold" href="./arcade-pro/solus-slope/">PLAY SLOPE 3 ↗</a></article>
-<article class="game" data-genres="action multiplayer"><div class="icon">🚀</div><h2>AMONG US</h2><p class="desc">Complete tasks, investigate suspicious behaviour and find the impostor in this browser port.</p><a class="play gold" href="./arcade-pro/solus-among-us/">PLAY AMONG US ↗</a></article>
-<article class="game" data-genres="action"><div class="icon">⚔️</div><h2>VOXEL MUSOU</h2><p class="desc">Take on huge armies in a 3D warrior action game with seven officers, story campaigns, trials and weapon combos.</p><a class="play gold" href="./arcade-pro/voxel-musou/">PLAY VOXEL MUSOU ↗</a></article>
-
-
-
-
-
-<article class="game" data-genres="racing action"><div class="icon">🚗</div><h2>ESCAPE ROAD</h2><p class="desc">Dodge traffic, evade the police and survive the chase in this fast-paced driving game.</p><a class="play gold" href="./arcade-pro/escape-road/">PLAY ESCAPE ROAD ↗</a></article>
-<article class="game" data-genres="racing action"><div class="icon">🏁</div><h2>RACE</h2><p class="desc">A 3D car battle game. Race, drive and fight for the win in Supercar Battle Royale.</p><a class="play gold" href="./arcade-pro/race/">PLAY RACE ↗</a></article>
-<article class="game" data-genres="arcade action"><div class="icon">🏜️</div><h2>DUNE</h2><p class="desc">A desert adventure built with Unity. Take on the dunes and see how far you can go.</p><a class="play gold" href="./arcade-pro/dune/">PLAY DUNE ↗</a></article>
-<article class="game" data-genres="sports arcade"><div class="icon">🎱</div><h2>REAL POOL 3D</h2><p class="desc">Play a 3D pool game with realistic table physics and classic cues.</p><a class="play gold" href="./arcade-pro/real-pool-3d/">PLAY REAL POOL 3D ↗</a></article>
+<article class="game" data-genres="arcade action"><div class="icon" aria-hidden="true">☄️</div><h2>ASTEROIDS INFINITY</h2><p class="desc">Pilot your ship, blast asteroids and survive waves of enemies.</p><div class="tags"><span class="tag">arcade</span><span class="tag">action</span></div><a class="play" href="./arcade-pro/libre-arcade/asteroids-infinity/public/" aria-label="Play ASTEROIDS INFINITY">Play ▸</a></article>
+<article class="game" data-genres="arcade action"><div class="icon" aria-hidden="true">💣</div><h2>BOMBER</h2><p class="desc">Drop bombs, clear the board and master the timing.</p><div class="tags"><span class="tag">arcade</span><span class="tag">action</span></div><a class="play" href="./arcade-pro/libre-arcade/bomber/public/" aria-label="Play BOMBER">Play ▸</a></article>
+<article class="game" data-genres="arcade puzzle"><div class="icon" aria-hidden="true">🧩</div><h2>NETRIS</h2><p class="desc">A faithful, classic falling-block challenge with a relentless pace.</p><div class="tags"><span class="tag">arcade</span><span class="tag">puzzle</span></div><a class="play" href="./arcade-pro/libre-arcade/netris/public/" aria-label="Play NETRIS">Play ▸</a></article>
+<article class="game" data-genres="arcade action"><div class="icon" aria-hidden="true">👾</div><h2>SPACE INVADERS</h2><p class="desc">Defend Earth from waves of descending alien invaders.</p><div class="tags"><span class="tag">arcade</span><span class="tag">action</span></div><a class="play" href="./arcade-pro/libre-arcade/html5-space-invaders/public/" aria-label="Play SPACE INVADERS">Play ▸</a></article>
+<article class="game" data-genres="puzzle"><div class="icon" aria-hidden="true">🧩</div><h2>LABYRINTH</h2><p class="desc">Find your way through randomly generated mazes. Choose your difficulty and beat the clock.</p><div class="tags"><span class="tag">puzzle</span></div><a class="play" href="./arcade-pro/open-games/labyrinth/" aria-label="Play LABYRINTH">Play ▸</a></article>
+<article class="game" data-genres="arcade puzzle"><div class="icon" aria-hidden="true">🟦</div><h2>BLOCKS</h2><p class="desc">A polished falling-block puzzle. Rotate pieces, clear lines and chase a high score.</p><div class="tags"><span class="tag">arcade</span><span class="tag">puzzle</span></div><a class="play" href="./arcade-pro/open-games/blocks/" aria-label="Play BLOCKS">Play ▸</a></article>
+<article class="game" data-genres="arcade classic"><div class="icon" aria-hidden="true">🐍</div><h2>SNAKE</h2><p class="desc">Classic grid snake. Eat, grow and avoid your own tail.</p><div class="tags"><span class="tag">arcade</span><span class="tag">classic</span></div><a class="play" href="./arcade-pro/arcadia/snake/" aria-label="Play SNAKE">Play ▸</a></article>
+<article class="game" data-genres="arcade puzzle"><div class="icon" aria-hidden="true">🧱</div><h2>TETRIS</h2><p class="desc">Stack falling blocks and clear complete lines.</p><div class="tags"><span class="tag">arcade</span><span class="tag">puzzle</span></div><a class="play" href="./arcade-pro/arcadia/tetris/" aria-label="Play TETRIS">Play ▸</a></article>
+<article class="game" data-genres="puzzle strategy"><div class="icon" aria-hidden="true">💣</div><h2>MINESWEEPER</h2><p class="desc">Clear the board without triggering a mine.</p><div class="tags"><span class="tag">puzzle</span><span class="tag">strategy</span></div><a class="play" href="./arcade-pro/arcadia/minesweeper/" aria-label="Play MINESWEEPER">Play ▸</a></article>
+<article class="game" data-genres="puzzle"><div class="icon" aria-hidden="true">🔤</div><h2>WORD HUNT</h2><p class="desc">Guess the hidden five-letter word in six tries.</p><div class="tags"><span class="tag">puzzle</span></div><a class="play" href="./arcade-pro/arcadia/word-hunt/" aria-label="Play WORD HUNT">Play ▸</a></article>
+<article class="game" data-genres="idle"><div class="icon" aria-hidden="true">🍪</div><h2>COOKIE CLICKER</h2><p class="desc">Bake cookies, buy upgrades and automate production.</p><div class="tags"><span class="tag">idle</span></div><a class="play" href="./arcade-pro/arcadia/cookie-clicker/" aria-label="Play COOKIE CLICKER">Play ▸</a></article>
+<article class="game" data-genres="arcade"><div class="icon" aria-hidden="true">🧱</div><h2>BREAKOUT</h2><p class="desc">Bounce the ball and smash every brick.</p><div class="tags"><span class="tag">arcade</span></div><a class="play" href="./arcade-pro/arcadia/breakout/" aria-label="Play BREAKOUT">Play ▸</a></article>
+<article class="game" data-genres="sports arcade"><div class="icon" aria-hidden="true">🏓</div><h2>PONG</h2><p class="desc">Challenge the computer in the classic paddle game.</p><div class="tags"><span class="tag">sports</span><span class="tag">arcade</span></div><a class="play" href="./arcade-pro/arcadia/pong/" aria-label="Play PONG">Play ▸</a></article>
+<article class="game" data-genres="puzzle"><div class="icon" aria-hidden="true">🧠</div><h2>MEMORY MATCH</h2><p class="desc">Flip cards and find every matching pair.</p><div class="tags"><span class="tag">puzzle</span></div><a class="play" href="./arcade-pro/arcadia/memory-match/" aria-label="Play MEMORY MATCH">Play ▸</a></article>
+<article class="game" data-genres="puzzle"><div class="icon" aria-hidden="true">🔢</div><h2>15 PUZZLE</h2><p class="desc">Slide numbered tiles into the correct order.</p><div class="tags"><span class="tag">puzzle</span></div><a class="play" href="./arcade-pro/arcadia/sliding-puzzle/" aria-label="Play 15 PUZZLE">Play ▸</a></article>
+<article class="game" data-genres="puzzle"><div class="icon" aria-hidden="true">🔢</div><h2>SUDOKU</h2><p class="desc">Fill the grid with numbers without repeating them.</p><div class="tags"><span class="tag">puzzle</span></div><a class="play" href="./arcade-pro/arcadia/sudoku/" aria-label="Play SUDOKU">Play ▸</a></article>
+<article class="game" data-genres="strategy"><div class="icon" aria-hidden="true">⭕</div><h2>TIC-TAC-TOE</h2><p class="desc">Play noughts and crosses against an AI opponent.</p><div class="tags"><span class="tag">strategy</span></div><a class="play" href="./arcade-pro/arcadia/tic-tac-toe/" aria-label="Play TIC-TAC-TOE">Play ▸</a></article>
+<article class="game" data-genres="arcade puzzle"><div class="icon" aria-hidden="true">🎨</div><h2>SIMON</h2><p class="desc">Remember and repeat the growing colour sequence.</p><div class="tags"><span class="tag">arcade</span><span class="tag">puzzle</span></div><a class="play" href="./arcade-pro/arcadia/simon/" aria-label="Play SIMON">Play ▸</a></article>
+<article class="game" data-genres="arcade"><div class="icon" aria-hidden="true">🔨</div><h2>WHACK-A-MOLE</h2><p class="desc">Hit as many moles as you can before time runs out.</p><div class="tags"><span class="tag">arcade</span></div><a class="play" href="./arcade-pro/arcadia/whack-a-mole/" aria-label="Play WHACK-A-MOLE">Play ▸</a></article>
+<article class="game" data-genres="action"><div class="icon" aria-hidden="true">🎯</div><h2>AIM TRAINER</h2><p class="desc">Test your speed and accuracy against moving targets.</p><div class="tags"><span class="tag">action</span></div><a class="play" href="./arcade-pro/arcadia/aim-trainer/" aria-label="Play AIM TRAINER">Play ▸</a></article>
+<article class="game" data-genres="arcade"><div class="icon" aria-hidden="true">⚡</div><h2>REACTION TIME</h2><p class="desc">Measure how quickly you react when the screen changes.</p><div class="tags"><span class="tag">arcade</span></div><a class="play" href="./arcade-pro/arcadia/reaction-time/" aria-label="Play REACTION TIME">Play ▸</a></article>
+<article class="game" data-genres="arcade"><div class="icon" aria-hidden="true">🦘</div><h2>DOODLE JUMP</h2><p class="desc">Bounce upwards, land on platforms and avoid falling.</p><div class="tags"><span class="tag">arcade</span></div><a class="play" href="./arcade-pro/arcadia/doodle-jump/" aria-label="Play DOODLE JUMP">Play ▸</a></article>
+<article class="game" data-genres="arcade action"><div class="icon" aria-hidden="true">🚀</div><h2>RUN 3</h2><p class="desc">Run through a space tunnel, jump gaps and dodge obstacles.</p><div class="tags"><span class="tag">arcade</span><span class="tag">action</span></div><a class="play" href="./arcade-pro/arcadia/run-3/" aria-label="Play RUN 3">Play ▸</a></article>
+<article class="game" data-genres="arcade action"><div class="icon" aria-hidden="true">🐍</div><h2>SLITHER</h2><p class="desc">Grow your snake and outlast the arena opponents.</p><div class="tags"><span class="tag">arcade</span><span class="tag">action</span></div><a class="play" href="./arcade-pro/arcadia/slither/" aria-label="Play SLITHER">Play ▸</a></article>
+<article class="game" data-genres="arcade"><div class="icon" aria-hidden="true">🌀</div><h2>HELIX JUMP</h2><p class="desc">Rotate the tower and guide the ball through the gaps.</p><div class="tags"><span class="tag">arcade</span></div><a class="play" href="./arcade-pro/arcadia/helix-jump/" aria-label="Play HELIX JUMP">Play ▸</a></article>
+<article class="game featured" data-genres="idle simulation"><div class="icon" aria-hidden="true">⚛️</div><h2>PARTICLE CLICKER</h2><p class="desc">Build a particle physics research lab, discover particles and grow your scientific reputation.</p><div class="tags"><span class="tag">idle</span><span class="tag">simulation</span></div><a class="play gold" href="./arcade-pro/particle-clicker/" aria-label="Play PARTICLE CLICKER">Play ▸</a></article>
+<article class="game" data-genres="racing action arcade"><div class="icon" aria-hidden="true">🚔</div><h2>SMASHY ROAD</h2><p class="desc">First-person blocky driving. Escape the cops, collect coins and unlock new cars.</p><div class="tags"><span class="tag">racing</span><span class="tag">action</span><span class="tag">arcade</span></div><a class="play" href="./smashy-road-first-person.html" aria-label="Play SMASHY ROAD">Play ▸</a></article>
+<article class="game featured" data-genres="adventure rpg strategy"><div class="icon" aria-hidden="true">🔴</div><h2>POKÉMON RED</h2><p class="desc">Play the complete classic Kanto adventure in your browser. Catch Pokémon, challenge eight gyms and take on the Elite Four.</p><div class="tags"><span class="tag">adventure</span><span class="tag">rpg</span><span class="tag">strategy</span><span class="tag ext">External</span></div><a class="play gold" href="https://brandeispatrick.github.io/pokemon-red-web/" target="_blank" rel="noopener noreferrer" aria-label="Play POKÉMON RED">Play ↗</a></article>
+<article class="game featured" data-genres="action arcade"><div class="icon" aria-hidden="true">🥚</div><h2>SHELL SHOCKERS</h2><p class="desc">An online multiplayer egg-themed FPS. Choose your weapon, join a match and battle players worldwide.</p><div class="tags"><span class="tag">action</span><span class="tag">arcade</span><span class="tag ext">External</span></div><a class="play gold" href="https://shellshockers.io/" target="_blank" rel="noopener noreferrer" aria-label="Play SHELL SHOCKERS">Play ↗</a></article>
+<article class="game featured" data-genres="arcade action sports"><div class="icon" aria-hidden="true">🏂</div><h2>SNOW RIDER 3D</h2><p class="desc">Swerve around trees and rocks, collect gifts and see how far you can make it down the slope.</p><div class="tags"><span class="tag">arcade</span><span class="tag">action</span><span class="tag">sports</span></div><a class="play gold" href="./arcade-pro/snow-rider/" aria-label="Play SNOW RIDER 3D">Play ▸</a></article>
+<article class="game featured" data-genres="sports racing action"><div class="icon" aria-hidden="true">🚵</div><h2>MUDRIDER</h2><p class="desc">A 3D mountain bike game. Ride downhill trails, skills parks and city stairs, pull tricks and tune your rider in the garage.</p><div class="tags"><span class="tag">sports</span><span class="tag">racing</span><span class="tag">action</span></div><a class="play gold" href="./arcade-pro/mudrider/" aria-label="Play MUDRIDER">Play ▸</a></article>
+<article class="game featured" data-genres="sports action"><div class="icon" aria-hidden="true">⛷️</div><h2>SKI FRENZY</h2><p class="desc">Escape the avalanche and pull off tricks in the original Ski Frenzy game.</p><div class="tags"><span class="tag">sports</span><span class="tag">action</span></div><a class="play gold" href="./arcade-pro/ski-frenzy/" aria-label="Play SKI FRENZY">Play ▸</a></article>
+<article class="game featured" data-genres="arcade action"><div class="icon" aria-hidden="true">🐔</div><h2>CROSSY ROAD</h2><p class="desc">Hop across busy roads, rivers and railway tracks in the original 3D Crossy Road game.</p><div class="tags"><span class="tag">arcade</span><span class="tag">action</span></div><a class="play gold" href="./arcade-pro/crossy-road/" aria-label="Play CROSSY ROAD">Play ▸</a></article>
+<article class="game featured" data-genres="sports arcade"><div class="icon" aria-hidden="true">🏄</div><h2>EDGE SURF</h2><p class="desc">Ride the waves, dodge obstacles and escape the Kraken in Microsoft Edge’s Surf game.</p><div class="tags"><span class="tag">sports</span><span class="tag">arcade</span></div><a class="play gold" href="./arcade-pro/edge-surf/" aria-label="Play EDGE SURF">Play ▸</a></article>
+<article class="game" data-genres="arcade puzzle"><div class="icon" aria-hidden="true">🌀</div><h2>ASTRAY</h2><p class="desc">Roll a ball through increasingly tricky 3D mazes using physics and careful steering.</p><div class="tags"><span class="tag">arcade</span><span class="tag">puzzle</span></div><a class="play" href="./arcade-pro/astray/" aria-label="Play ASTRAY">Play ▸</a></article>
+<article class="game featured" data-genres="arcade action"><div class="icon" aria-hidden="true">🌟</div><h2>STARSTRUCK</h2><p class="desc">Pilot a comet, chain star combos, dodge asteroids and chase a new high score.</p><div class="tags"><span class="tag">arcade</span><span class="tag">action</span></div><a class="play gold" href="./arcade-pro/starstruck/" aria-label="Play STARSTRUCK">Play ▸</a></article>
+<article class="game featured" data-genres="arcade action"><div class="icon" aria-hidden="true">🍃</div><h2>SPROUT RUNNER</h2><p class="desc">A colourful side-scrolling platformer. Jump gaps, stomp enemies, collect coins and reach the flag.</p><div class="tags"><span class="tag">arcade</span><span class="tag">action</span></div><a class="play gold" href="./arcade-pro/sprout-runner/" aria-label="Play SPROUT RUNNER">Play ▸</a></article>
+<article class="game" data-genres="arcade"><div class="icon" aria-hidden="true">🎮</div><h2>CLASSIC ARCADE</h2><p class="desc">Pong, Snake, Tetris, Flappy Bird and more quick-fire favourites.</p><div class="tags"><span class="tag">arcade</span></div><a class="play" href="./arcade-pro/" aria-label="Play CLASSIC ARCADE">Play ▸</a></article>
+<article class="game featured" data-genres="racing"><div class="icon" aria-hidden="true">🏎️</div><h2>LIBRECORSA</h2><p class="desc">A full 3D racing experience with cars, circuits and driving.</p><div class="tags"><span class="tag">racing</span></div><a class="play gold" href="./arcade-pro/librecorsa/" aria-label="Play LIBRECORSA">Play ▸</a></article>
+<article class="game featured" data-genres="sports arcade"><div class="icon" aria-hidden="true">🎱</div><h2>8-BALL POOL</h2><p class="desc">A polished pool challenge with realistic ball physics, CPU opponents and four difficulty levels.</p><div class="tags"><span class="tag">sports</span><span class="tag">arcade</span></div><a class="play gold" href="./arcade-pro/8-ball-pool/" aria-label="Play 8-BALL POOL">Play ▸</a></article>
+<article class="game featured" data-genres="sports action arcade"><div class="icon" aria-hidden="true">🤼</div><h2>GRABSHIFT</h2><p class="desc">A physics brawler. Grab rivals, swing from the arena and battle bots or a friend in local multiplayer.</p><div class="tags"><span class="tag">sports</span><span class="tag">action</span><span class="tag">arcade</span></div><a class="play gold" href="./arcade-pro/grabshift/" aria-label="Play GRABSHIFT">Play ▸</a></article>
+<article class="game featured" data-genres="sports arcade"><div class="icon" aria-hidden="true">⚽</div><h2>SOCCER RANDOM</h2><p class="desc">Fast, chaotic two-player soccer matches. Jump, kick and score.</p><div class="tags"><span class="tag">sports</span><span class="tag">arcade</span></div><a class="play gold" href="./arcade-pro/soccer-random/" aria-label="Play SOCCER RANDOM">Play ▸</a></article>
+<article class="game featured" data-genres="sports action"><div class="icon" aria-hidden="true">⚽</div><h2>WEB SOCCER</h2><p class="desc">A retro-style football match with CPU opponents, local two-player mode, custom formations and gamepad support.</p><div class="tags"><span class="tag">sports</span><span class="tag">action</span></div><a class="play gold" href="./arcade-pro/websoccer/" aria-label="Play WEB SOCCER">Play ▸</a></article>
+<article class="game featured" data-genres="sports action"><div class="icon" aria-hidden="true">🏆</div><h2>WORLD CUP 2026</h2><p class="desc">A FIFA-style 11v11 football game with 48 national teams. This version opens the creator-hosted demo.</p><div class="tags"><span class="tag">sports</span><span class="tag">action</span><span class="tag ext">External</span></div><a class="play gold" href="https://worldcup2026.modelence.ai/" target="_blank" rel="noopener noreferrer" aria-label="Play WORLD CUP 2026">Play ↗</a></article>
+<article class="game featured" data-genres="sports strategy simulation"><div class="icon" aria-hidden="true">🌍</div><h2>7–0 WORLD CUP DRAFT</h2><p class="desc">Draft a World Cup dream team, choose your formation and try to win seven knockout matches in a row. Browser game.</p><div class="tags"><span class="tag">sports</span><span class="tag">strategy</span><span class="tag">simulation</span><span class="tag ext">External</span></div><a class="play gold" href="https://7-0game.com/" target="_blank" rel="noopener noreferrer" aria-label="Play 7–0 WORLD CUP DRAFT">Play ↗</a></article>
+<article class="game featured" data-genres="sports strategy simulation"><div class="icon" aria-hidden="true">📋</div><h2>OPENFOOT MANAGER</h2><p class="desc">Run a football club: build your squad, set tactics, handle transfers, training and finances. Official desktop download required.</p><div class="tags"><span class="tag">sports</span><span class="tag">strategy</span><span class="tag">simulation</span><span class="tag ext">External</span></div><a class="play gold" href="https://www.openfootmanager.com/" target="_blank" rel="noopener noreferrer" aria-label="Play OPENFOOT MANAGER">Play ↗</a></article>
+<article class="game featured" data-genres="sports arcade"><div class="icon" aria-hidden="true">🏀</div><h2>BASKET RANDOM</h2><p class="desc">A silly, fast-paced basketball showdown with unpredictable shots and bounces.</p><div class="tags"><span class="tag">sports</span><span class="tag">arcade</span></div><a class="play gold" href="./arcade-pro/basket-random/" aria-label="Play BASKET RANDOM">Play ▸</a></article>
+<article class="game featured" data-genres="sports arcade"><div class="icon" aria-hidden="true">🥊</div><h2>BOXING RANDOM</h2><p class="desc">A wild two-player boxing game. Throw punches and try to stay on your feet.</p><div class="tags"><span class="tag">sports</span><span class="tag">arcade</span></div><a class="play gold" href="./arcade-pro/boxing-random/" aria-label="Play BOXING RANDOM">Play ▸</a></article>
+<article class="game featured" data-genres="sports arcade"><div class="icon" aria-hidden="true">🏐</div><h2>VOLLEY RANDOM</h2><p class="desc">A quick-fire volleyball game with unpredictable rallies and two-player action.</p><div class="tags"><span class="tag">sports</span><span class="tag">arcade</span></div><a class="play gold" href="./arcade-pro/volley-random/" aria-label="Play VOLLEY RANDOM">Play ▸</a></article>
+<article class="game" data-genres="simulation"><div class="icon" aria-hidden="true">✈️</div><h2>F-15 FLIGHT SIM</h2><p class="desc">Climb into the cockpit and take a fighter jet into the skies.</p><div class="tags"><span class="tag">simulation</span></div><a class="play" href="./arcade-pro/f15-flight-sim/" aria-label="Play F-15 FLIGHT SIM">Play ▸</a></article>
+<article class="game" data-genres="simulation strategy"><div class="icon" aria-hidden="true">🚇</div><h2>MINI METRO</h2><p class="desc">Draw railway lines, connect stations and keep a growing city moving.</p><div class="tags"><span class="tag">simulation</span><span class="tag">strategy</span></div><a class="play" href="./mini-metro.html" aria-label="Play MINI METRO">Play ▸</a></article>
+<article class="game featured" data-genres="simulation strategy"><div class="icon" aria-hidden="true">🚗</div><h2>TINY TRAFFIC TOWN</h2><p class="desc">A Mini Motorways-style traffic puzzle. Connect colourful homes and businesses, then beat the gridlock.</p><div class="tags"><span class="tag">simulation</span><span class="tag">strategy</span></div><a class="play gold" href="./tiny-traffic-town.html" aria-label="Play TINY TRAFFIC TOWN">Play ▸</a></article>
+<article class="game featured" data-genres="arcade"><div class="icon" aria-hidden="true">👾</div><h2>PAC-MAN</h2><p class="desc">Four maps, clever ghost personalities, daily challenges and arcade-style maze runs.</p><div class="tags"><span class="tag">arcade</span></div><a class="play gold" href="./arcade-pro/pacman/" aria-label="Play PAC-MAN">Play ▸</a></article>
+<article class="game" data-genres="puzzle"><div class="icon" aria-hidden="true">🔢</div><h2>2048</h2><p class="desc">Slide, combine and chain number tiles. Reach 2048 without filling the board.</p><div class="tags"><span class="tag">puzzle</span></div><a class="play" href="./arcade-pro/2048/" aria-label="Play 2048">Play ▸</a></article>
+<article class="game featured" data-genres="arcade action"><div class="icon" aria-hidden="true">🦖</div><h2>T-REX RUNNER</h2><p class="desc">The classic endless desert dash. Jump cacti, duck under birds and chase a new high score.</p><div class="tags"><span class="tag">arcade</span><span class="tag">action</span></div><a class="play gold" href="./arcade-pro/trex-runner/" aria-label="Play T-REX RUNNER">Play ▸</a></article>
+<article class="game" data-genres="puzzle"><div class="icon" aria-hidden="true">⬡</div><h2>HEXTRIS</h2><p class="desc">Rotate a hexagon to catch falling coloured blocks. Match colours, clear combos and survive the rising stack.</p><div class="tags"><span class="tag">puzzle</span></div><a class="play" href="./arcade-pro/hextris/" aria-label="Play HEXTRIS">Play ▸</a></article>
+<article class="game featured" data-genres="arcade action"><div class="icon" aria-hidden="true">⛷️</div><h2>SKIFREE</h2><p class="desc">Ski down an endless mountain, dodge trees and rocks, and try to outrun the monster.</p><div class="tags"><span class="tag">arcade</span><span class="tag">action</span></div><a class="play gold" href="./arcade-pro/skifree/" aria-label="Play SKIFREE">Play ▸</a></article>
+<article class="game" data-genres="arcade simulation"><div class="icon" aria-hidden="true">🕳️</div><h2>SNACK HOLE</h2><p class="desc">Control a hungry hole in a colourful 3D city. Swallow bigger objects, earn upgrades and grow into a world-eating void.</p><div class="tags"><span class="tag">arcade</span><span class="tag">simulation</span></div><a class="play" href="./arcade-pro/snack-hole/" aria-label="Play SNACK HOLE">Play ▸</a></article>
+<article class="game featured" data-genres="arcade action"><div class="icon" aria-hidden="true">🔴</div><h2>SLOPE</h2><p class="desc">Steer a rolling ball down an endless neon track. Dodge red blocks, collect cyan orbs and beat your distance record.</p><div class="tags"><span class="tag">arcade</span><span class="tag">action</span></div><a class="play gold" href="./arcade-pro/slope/" aria-label="Play SLOPE">Play ▸</a></article>
+<article class="game featured" data-genres="action"><div class="icon" aria-hidden="true">🥊</div><h2>MK FIGHTER</h2><p class="desc">A retro arcade fighting game. Challenge a friend in local two-player combat with animated fighters.</p><div class="tags"><span class="tag">action</span></div><a class="play gold" href="./arcade-pro/mk-fighter/" aria-label="Play MK FIGHTER">Play ▸</a></article>
+<article class="game" data-genres="strategy puzzle"><div class="icon" aria-hidden="true">🔴</div><h2>CONNECT FOUR</h2><p class="desc">A polished strategy classic. Play the computer or challenge a friend on the same screen.</p><div class="tags"><span class="tag">strategy</span><span class="tag">puzzle</span></div><a class="play" href="./connect-four.html" aria-label="Play CONNECT FOUR">Play ▸</a></article>
+<article class="game featured" data-genres="idle puzzle strategy"><div class="icon" aria-hidden="true">🌗</div><h2>GRIDLAND</h2><p class="desc">Match resources by day, build your settlement and survive the monsters that arrive after dark.</p><div class="tags"><span class="tag">idle</span><span class="tag">puzzle</span><span class="tag">strategy</span></div><a class="play gold" href="./arcade-pro/gridland/" aria-label="Play GRIDLAND">Play ▸</a></article>
+<article class="game" data-genres="idle simulation strategy"><div class="icon" aria-hidden="true">⌛</div><h2>PROGRESS KNIGHT</h2><p class="desc">Start with nothing, build skills and careers, manage your lifespan and rise through repeated lives.</p><div class="tags"><span class="tag">idle</span><span class="tag">simulation</span><span class="tag">strategy</span></div><a class="play" href="./arcade-pro/progress-knight/" aria-label="Play PROGRESS KNIGHT">Play ▸</a></article>
+<article class="game featured" data-genres="simulation strategy"><div class="icon" aria-hidden="true">⛷️</div><h2>SLOPER</h2><p class="desc">Design a mountain ski resort. Draw downhill runs, build lifts, manage guests and keep the slopes running until dusk.</p><div class="tags"><span class="tag">simulation</span><span class="tag">strategy</span></div><a class="play gold" href="./arcade-pro/sloper/" aria-label="Play SLOPER">Play ▸</a></article>
+<article class="game" data-genres="simulation strategy"><div class="icon" aria-hidden="true">🚦</div><h2>TRAFFIC LANE</h2><p class="desc">Build roads across a growing city, connect matching homes and shops, and stop traffic rings from filling.</p><div class="tags"><span class="tag">simulation</span><span class="tag">strategy</span></div><a class="play" href="./arcade-pro/traffic-lane/" aria-label="Play TRAFFIC LANE">Play ▸</a></article>
+<article class="game featured" data-genres="idle strategy"><div class="icon" aria-hidden="true">🧬</div><h2>TRIMPS</h2><p class="desc">Build a growing army, explore dangerous zones, unlock upgrades and push further in this deep idle strategy game.</p><div class="tags"><span class="tag">idle</span><span class="tag">strategy</span></div><a class="play gold" href="./arcade-pro/trimps/" aria-label="Play TRIMPS">Play ▸</a></article>
+<article class="game" data-genres="idle adventure"><div class="icon" aria-hidden="true">🦈</div><h2>SHARK GAME</h2><p class="desc">Start with a tiny aquatic world, gather resources, discover new places and grow your shark-filled ecosystem.</p><div class="tags"><span class="tag">idle</span><span class="tag">adventure</span></div><a class="play" href="./arcade-pro/shark-game/" aria-label="Play SHARK GAME">Play ▸</a></article>
+<article class="game featured" data-genres="chat"><div class="icon" aria-hidden="true">💬</div><h2>MINDSPACE CHAT</h2><p class="desc">Private chat rooms. Create a room, share its secret join code and talk with friends.</p><div class="tags"></div><a class="play gold" href="./chat.html" aria-label="Open MINDSPACE CHAT">Open ▸</a></article>
+<article class="game featured" data-genres="simulation strategy"><div class="icon" aria-hidden="true">🏙️</div><h2>3D.CITY</h2><p class="desc">Build and manage a living 3D city in your browser, inspired by classic city simulators.</p><div class="tags"><span class="tag">simulation</span><span class="tag">strategy</span></div><a class="play gold" href="./arcade-pro/3d-city/index.html" aria-label="Play 3D.CITY">Play ▸</a></article>
+<article class="game featured" data-genres="arcade puzzle"><div class="icon" aria-hidden="true">🧱</div><h2>STACK</h2><p class="desc">Build the tallest tower you can. Time each moving block perfectly or watch your tower get narrower.</p><div class="tags"><span class="tag">arcade</span><span class="tag">puzzle</span></div><a class="play gold" href="./arcade-pro/stack/" aria-label="Play STACK">Play ▸</a></article>
+<article class="game featured" data-genres="action arcade"><div class="icon" aria-hidden="true">🏹</div><h2>RAGDOLL ARCHERS</h2><p class="desc">Take aim, loose your arrows and outshoot the floppy-limbed competition in this physics-based archery duel.</p><div class="tags"><span class="tag">action</span><span class="tag">arcade</span></div><a class="play gold" href="./arcade-pro/ragdoll-archers/" aria-label="Play RAGDOLL ARCHERS">Play ▸</a></article>
+<article class="game featured" data-genres="action arcade"><div class="icon" aria-hidden="true">😈</div><h2>FABLEDEVIL</h2><p class="desc">A trap-filled rage platformer with 30 handcrafted levels, fake floors, surprise spikes and instant retries.</p><div class="tags"><span class="tag">action</span><span class="tag">arcade</span></div><a class="play gold" href="./arcade-pro/fabledevil/" aria-label="Play FABLEDEVIL">Play ▸</a></article>
+<article class="game featured" data-genres="action puzzle"><div class="icon" aria-hidden="true">🧲</div><h2>GRAVITY FORGE</h2><p class="desc">Bend gravity in four directions, dodge deadly hazards and escape through 22 handcrafted levels.</p><div class="tags"><span class="tag">action</span><span class="tag">puzzle</span></div><a class="play gold" href="./arcade-pro/gravity-forge/" aria-label="Play GRAVITY FORGE">Play ▸</a></article>
+<article class="game featured" data-genres="action"><div class="icon" aria-hidden="true">👑</div><h2>PIXEL PRINCESS</h2><p class="desc">Explore six themed worlds, defeat enemies, unlock outfits and face a multi-phase final boss.</p><div class="tags"><span class="tag">action</span></div><a class="play gold" href="./arcade-pro/pixel-princess/" aria-label="Play PIXEL PRINCESS">Play ▸</a></article>
+<article class="game" data-genres="arcade"><div class="icon" aria-hidden="true">🐤</div><h2>FLAPPY BIRD-REMADE</h2><p class="desc">A 3D flapping challenge. Fly between pipes, beat your best score and switch camera views.</p><div class="tags"><span class="tag">arcade</span></div><a class="play" href="./arcade-pro/flappy-bird-remade/" aria-label="Play FLAPPY BIRD-REMADE">Play ▸</a></article>
+<article class="game featured" data-genres="action"><div class="icon" aria-hidden="true">🥊</div><h2>STREET CRIME</h2><p class="desc">A classic side-scrolling beat ’em up. Punch, kick, block and fight through enemy waves and boss encounters.</p><div class="tags"><span class="tag">action</span></div><a class="play gold" href="./arcade-pro/street-crime/" aria-label="Play STREET CRIME">Play ▸</a></article>
+<article class="game featured" data-genres="action puzzle"><div class="icon" aria-hidden="true">😈</div><h2>LEVEL DEVIL</h2><p class="desc">A deceptively tricky platformer packed with surprise traps, disappearing floors and precision jumps.</p><div class="tags"><span class="tag">action</span><span class="tag">puzzle</span></div><a class="play gold" href="./arcade-pro/solus-level-devil/" aria-label="Play LEVEL DEVIL">Play ▸</a></article>
+<article class="game featured" data-genres="arcade action"><div class="icon" aria-hidden="true">🟩</div><h2>GEOMETRY DASH</h2><p class="desc">Jump, fly and flip through rhythm-based obstacle courses in this browser port.</p><div class="tags"><span class="tag">arcade</span><span class="tag">action</span></div><a class="play gold" href="./arcade-pro/solus-geometry-dash/" aria-label="Play GEOMETRY DASH">Play ▸</a></article>
+<article class="game featured" data-genres="arcade action"><div class="icon" aria-hidden="true">🌊</div><h2>GEOMETRY WAVES</h2><p class="desc">Steer the wave through neon zig-zag corridors and dodge every spike in this one-tap rhythm challenge.</p><div class="tags"><span class="tag">arcade</span><span class="tag">action</span></div><a class="play gold" href="./arcade-pro/geometry-waves/" aria-label="Play GEOMETRY WAVES">Play ▸</a></article>
+<article class="game featured" data-genres="sports action"><div class="icon" aria-hidden="true">🏍️</div><h2>MOTO X3M WINTER</h2><p class="desc">Race a dirt bike through snowy stunt tracks, land flips for time bonuses and beat every frozen level.</p><div class="tags"><span class="tag">sports</span><span class="tag">action</span></div><a class="play gold" href="./arcade-pro/moto-x3m-winter/" aria-label="Play MOTO X3M WINTER">Play ▸</a></article>
+<article class="game featured" data-genres="sports action"><div class="icon" aria-hidden="true">🏈</div><h2>FOOTBALL BROS</h2><p class="desc">Pick a team and play fast pixel-art American football against the CPU, a friend or online opponents.</p><div class="tags"><span class="tag">sports</span><span class="tag">action</span></div><a class="play gold" href="./arcade-pro/football-bros/" aria-label="Play FOOTBALL BROS">Play ▸</a></article>
+<article class="game featured" data-genres="arcade action"><div class="icon" aria-hidden="true">🐔</div><h2>CROSSY ROAD</h2><p class="desc">Hop across busy roads, rivers and railway tracks. How far can you get?</p><div class="tags"><span class="tag">arcade</span><span class="tag">action</span></div><a class="play gold" href="./arcade-pro/solus-crossy-road/" aria-label="Play CROSSY ROAD">Play ▸</a></article>
+<article class="game featured" data-genres="racing arcade"><div class="icon" aria-hidden="true">🏎️</div><h2>POLYTRACK</h2><p class="desc">Build, race and master fast 3D tracks in this low-poly racing game.</p><div class="tags"><span class="tag">racing</span><span class="tag">arcade</span></div><a class="play gold" href="./arcade-pro/solus-polytrack/" aria-label="Play POLYTRACK">Play ▸</a></article>
+<article class="game featured" data-genres="racing arcade"><div class="icon" aria-hidden="true">🔺</div><h2>SLOPE 3</h2><p class="desc">Race down an endless neon slope, dodge obstacles and try to beat your high score.</p><div class="tags"><span class="tag">racing</span><span class="tag">arcade</span></div><a class="play gold" href="./arcade-pro/solus-slope/" aria-label="Play SLOPE 3">Play ▸</a></article>
+<article class="game featured" data-genres="action multiplayer"><div class="icon" aria-hidden="true">🚀</div><h2>AMONG US</h2><p class="desc">Complete tasks, investigate suspicious behaviour and find the impostor in this browser port.</p><div class="tags"><span class="tag">action</span><span class="tag">multiplayer</span></div><a class="play gold" href="./arcade-pro/solus-among-us/" aria-label="Play AMONG US">Play ▸</a></article>
+<article class="game featured" data-genres="action"><div class="icon" aria-hidden="true">⚔️</div><h2>VOXEL MUSOU</h2><p class="desc">Take on huge armies in a 3D warrior action game with seven officers, story campaigns, trials and weapon combos.</p><div class="tags"><span class="tag">action</span></div><a class="play gold" href="./arcade-pro/voxel-musou/" aria-label="Play VOXEL MUSOU">Play ▸</a></article>
+<article class="game featured" data-genres="racing action"><div class="icon" aria-hidden="true">🚗</div><h2>ESCAPE ROAD</h2><p class="desc">Dodge traffic, evade the police and survive the chase in this fast-paced driving game.</p><div class="tags"><span class="tag">racing</span><span class="tag">action</span></div><a class="play gold" href="./arcade-pro/escape-road/" aria-label="Play ESCAPE ROAD">Play ▸</a></article>
+<article class="game featured" data-genres="racing action"><div class="icon" aria-hidden="true">🏁</div><h2>RACE</h2><p class="desc">A 3D car battle game. Race, drive and fight for the win in Supercar Battle Royale.</p><div class="tags"><span class="tag">racing</span><span class="tag">action</span></div><a class="play gold" href="./arcade-pro/race/" aria-label="Play RACE">Play ▸</a></article>
+<article class="game featured" data-genres="arcade action"><div class="icon" aria-hidden="true">🏜️</div><h2>DUNE</h2><p class="desc">A desert adventure built with Unity. Take on the dunes and see how far you can go.</p><div class="tags"><span class="tag">arcade</span><span class="tag">action</span></div><a class="play gold" href="./arcade-pro/dune/" aria-label="Play DUNE">Play ▸</a></article>
+<article class="game featured" data-genres="sports arcade"><div class="icon" aria-hidden="true">🎱</div><h2>REAL POOL 3D</h2><p class="desc">Play a 3D pool game with realistic table physics and classic cues.</p><div class="tags"><span class="tag">sports</span><span class="tag">arcade</span></div><a class="play gold" href="./arcade-pro/real-pool-3d/" aria-label="Play REAL POOL 3D">Play ▸</a></article>
 </section>
-<p class="note" id="arcade-note">Mindspace Arcade · Select a game to play. Your study-library unlock stays in place.</p>
+<p class="note" id="arcade-note">Mindspace Arcade · Press / to search.</p>
 </div>
 </main>
 <div id="privacy-settings" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
@@ -302,7 +298,6 @@ html,body{height:auto!important;min-height:100%;overflow-y:auto!important;overfl
    tab.document.body.appendChild(frame);
  });
 })();
-
 
 (function(){
  const button=document.getElementById("tab-privacy");
@@ -341,48 +336,87 @@ html,body{height:auto!important;min-height:100%;overflow-y:auto!important;overfl
   document.querySelector("#arcade-note").classList.add("hidden");
  }
 })();
-
-(function(){
- const cards=[...document.querySelectorAll(".game")];
- const search=document.getElementById("game-search");
- const filter=document.getElementById("genre-filter");
- const count=document.getElementById("results-count");
- const dailyTitle=document.getElementById("daily-title");
- const dailyDesc=document.getElementById("daily-desc");
- const dailyLink=document.getElementById("daily-link");
- const playable=cards.filter(card=>!card.dataset.genres.includes("chat"));
- if(playable.length){
-   const today=new Date();
-   const key="mindspace-game-of-day-"+today.getFullYear()+"-"+(today.getMonth()+1)+"-"+today.getDate();
-   let chosen=-1;
-   try{const saved=localStorage.getItem(key);chosen=saved===null?-1:Number(saved);}catch(e){}
-   if(!Number.isInteger(chosen)||chosen<0||chosen>=playable.length){
-     chosen=Math.floor(Math.random()*playable.length);
-     try{localStorage.setItem(key,String(chosen));}catch(e){}
-   }
-   const card=playable[chosen];
-   dailyTitle.textContent=card.querySelector("h2").textContent;
-   dailyDesc.textContent=card.querySelector(".desc")?.textContent||"Today's featured game.";
-   dailyLink.href=card.querySelector(".play").href;
- }
- function apply(){
-   const q=search.value.trim().toLowerCase();
-   const genre=filter.value;
-   let shown=0;
-   cards.forEach(card=>{
-     const text=card.textContent.toLowerCase();
-     const genres=(card.dataset.genres||"").split(/\s+/);
-     const visible=(!q||text.includes(q))&&(genre==="all"||genres.includes(genre));
-     card.classList.toggle("hidden",!visible);
-     if(visible)shown++;
-   });
-   count.textContent="Showing "+shown+" of "+cards.length+" games";
- }
- search.addEventListener("input",apply);
- filter.addEventListener("change",apply);
- apply();
+</script>
+<script>
+(()=>{
+const grid=document.getElementById("all-games");
+const cards=[...grid.querySelectorAll(".game")];
+cards.forEach((c,i)=>c.dataset.order=i);
+const search=document.getElementById("game-search");
+const sort=document.getElementById("game-sort");
+const chipsEl=document.getElementById("genre-chips");
+const count=document.getElementById("results-count");
+const toolbar=document.getElementById("toolbar");
+const info=card=>{const a=card.querySelector(".play");return{name:card.querySelector("h2").textContent.trim(),icon:card.querySelector(".icon").textContent.trim(),href:a.getAttribute("href"),desc:card.querySelector(".desc")?.textContent||"",ext:/^https?:/i.test(a.getAttribute("href")||"")}};
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const genreCounts={};
+cards.forEach(c=>(c.dataset.genres||"").split(/\s+/).filter(Boolean).forEach(g=>{if(g!=="chat")genreCounts[g]=(genreCounts[g]||0)+1}));
+const playable=cards.filter(c=>!(c.dataset.genres||"").includes("chat"));
+let genre="all";
+const order=["all",...Object.keys(genreCounts).sort((a,b)=>genreCounts[b]-genreCounts[a])];
+order.forEach(g=>{const b=document.createElement("button");b.type="button";b.className="chip";b.dataset.genre=g;b.setAttribute("aria-pressed",g==="all");b.innerHTML=(g==="all"?"All":g==="rpg"?"RPG":g)+"<b>"+(g==="all"?cards.length:genreCounts[g])+"</b>";chipsEl.append(b)});
+chipsEl.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;genre=b.dataset.genre;chipsEl.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));apply()});
+const empty=document.createElement("div");empty.className="empty-state hidden";empty.innerHTML='<div style="font-size:34px">🔍</div><p>Nothing matches that. Impressive, honestly.</p><button type="button" class="back">Clear filters</button>';
+empty.querySelector("button").addEventListener("click",()=>{search.value="";genre="all";chipsEl.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.genre==="all"));apply();search.focus()});
+grid.append(empty);
+function apply(){
+const q=search.value.trim().toLowerCase();
+let shown=0;
+cards.forEach(card=>{const text=card.textContent.toLowerCase();const gs=(card.dataset.genres||"").split(/\s+/);const v=(!q||text.includes(q))&&(genre==="all"||gs.includes(genre));card.classList.toggle("hidden",!v);if(v)shown++});
+const sorted=[...cards];
+if(sort.value==="az")sorted.sort((a,b)=>info(a).name.localeCompare(info(b).name));
+else if(sort.value==="za")sorted.sort((a,b)=>info(b).name.localeCompare(info(a).name));
+else sorted.sort((a,b)=>a.dataset.order-b.dataset.order);
+sorted.forEach(c=>grid.insertBefore(c,empty));
+empty.classList.toggle("hidden",shown>0);
+count.textContent=shown===cards.length?cards.length+" games":"Showing "+shown+" of "+cards.length+" games";
+}
+search.addEventListener("input",apply);
+sort.addEventListener("change",apply);
+document.addEventListener("keydown",e=>{const t=(e.target.tagName||"").toLowerCase();if(e.key==="/"&&!["input","textarea","select"].includes(t)&&!e.target.isContentEditable){e.preventDefault();search.focus();search.select()}else if(e.key==="Escape"&&e.target===search&&search.value){search.value="";apply()}});
+new IntersectionObserver(([en])=>toolbar.classList.toggle("stuck",en.intersectionRatio<1),{threshold:[1],rootMargin:"-1px 0px 0px 0px"}).observe(toolbar);
+apply();
+if(playable.length){
+const d=new Date(),key="mindspace-game-of-day-"+d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+let chosen=Number(localStorage.getItem(key));
+if(!Number.isInteger(chosen)||localStorage.getItem(key)===null||chosen<0||chosen>=playable.length){chosen=Math.floor(Math.random()*playable.length);try{localStorage.setItem(key,String(chosen))}catch(e){}}
+const g=info(playable[chosen]);
+document.getElementById("daily-title").textContent=g.icon+" "+g.name;
+document.getElementById("daily-desc").textContent=g.desc||"Today's featured game.";
+const dl=document.getElementById("daily-link");dl.href=g.href;dl.textContent="Play today's pick ▸";
+}
+const byHref=new Map(cards.map(c=>[c.querySelector(".play").href,c]));
+const RECENT="mindspace-recent-v2";
+function renderRecent(){
+const list=document.getElementById("recently-played-list");
+const items=store.get(RECENT,[]).map(h=>byHref.get(h)).filter(Boolean);
+if(!items.length)return;
+list.innerHTML="";
+items.forEach(c=>{const g=info(c),a=document.createElement("a");a.className="hub-game";a.href=c.querySelector(".play").href;a.target="_blank";a.rel="noopener";a.innerHTML='<span class="hub-icon"></span><strong></strong>';a.querySelector(".hub-icon").textContent=g.icon;a.querySelector("strong").textContent=g.name;list.append(a)});
+}
+document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a||!byHref.has(a.href))return;const r=store.get(RECENT,[]).filter(h=>h!==a.href);r.unshift(a.href);store.set(RECENT,r.slice(0,6));setTimeout(renderRecent,50)});
+renderRecent();
+const RECORDS="mindspace-records-v2";
+const sel=document.getElementById("record-game");
+playable.map(info).sort((a,b)=>a.name.localeCompare(b.name)).forEach(g=>{const o=document.createElement("option");o.value=g.name;o.textContent=g.name;sel.append(o)});
+function renderRecords(){
+const list=document.getElementById("personal-record-list");
+const recs=store.get(RECORDS,[]);
+list.innerHTML="";
+if(!recs.length){list.innerHTML='<div class="hub-empty">No records yet. Go set some.</div>';return}
+recs.forEach((r,i)=>{const row=document.createElement("div");row.className="record-row";row.innerHTML='<span></span><span><span class="record-value"></span> <button type="button" class="record-del" aria-label="Delete record">×</button></span>';row.firstChild.textContent=r.game;row.querySelector(".record-value").textContent=Number(r.value).toLocaleString()+(r.unit?" "+r.unit:"");row.querySelector(".record-del").onclick=()=>{const all=store.get(RECORDS,[]);all.splice(i,1);store.set(RECORDS,all);renderRecords()};list.append(row)});
+}
+document.getElementById("personal-record-form").addEventListener("submit",e=>{
+e.preventDefault();
+const game=sel.value,value=Number(document.getElementById("record-value").value),unit=document.getElementById("record-unit").value.trim();
+if(!game||!Number.isFinite(value))return;
+const recs=store.get(RECORDS,[]).filter(r=>r.game!==game);
+recs.unshift({game,value,unit});store.set(RECORDS,recs.slice(0,30));
+e.target.reset();renderRecords();
+});
+renderRecords();
+for(const link of document.querySelectorAll("#all-games a.play, #daily-link")){link.target="_blank";link.rel="noopener"}
 })();
-
 </script>
 
 <script type="module">
@@ -403,49 +437,5 @@ document.getElementById("collection-form")?.addEventListener("submit",()=>record
 document.getElementById("personal-record-form")?.addEventListener("submit",()=>recordActivity("record").catch(console.warn));
 </script>
 
-<script>(()=>{const panel=document.getElementById("arcade-first-visit"),button=document.getElementById("enter-arcade");if(!panel||!button)return;const key="mindspace-arcade-intro-seen-v1";let seen=false;try{seen=localStorage.getItem(key)==="yes"}catch(e){}if(seen){panel.remove();return;}button.addEventListener("click",()=>{try{localStorage.setItem(key,"yes")}catch(e){}panel.remove();document.getElementById("game-search")?.focus();});})();</script><script>
-(()=>{
- const content=document.querySelector(".arcade-content");
- if(!content)return;
- const overview=document.createElement("section");
- overview.className="arcade-page";
- overview.id="page-overview";
- overview.dataset.pageView="overview";
- content.appendChild(overview);
- const moveToOverview=(selector)=>{const el=content.querySelector(selector);if(el)overview.appendChild(el);};
- moveToOverview("#arcade-home");
- moveToOverview("#daily-feature");
- moveToOverview("#player-hub");
- moveToOverview(".controls");
- moveToOverview("#results-count");
- moveToOverview("#all-games");
- moveToOverview("#arcade-note");
- const fav=document.getElementById("favourite-games");
- const collections=document.getElementById("game-collections");
- if(fav)fav.hidden=true;
- if(collections)collections.hidden=true;
- const showOverview=()=>{
-   document.querySelectorAll("[data-page-view]").forEach(p=>p.hidden=p!==overview);
-   document.querySelectorAll(".side-link[data-page]").forEach(link=>{
-     const active=link.dataset.page==="overview";
-     link.classList.toggle("active",active);
-     if(active)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
-   });
- };
- showOverview();
- window.addEventListener("hashchange",showOverview);
-})();;
-</script>
-
-<script>
-
-<script>
-/* Keep game navigation isolated from the study page and arcade overview. */
-(()=>{
-  const links=[...document.querySelectorAll("#all-games a.play, #daily-link")];
-  for(const link of links){ link.target="_blank"; link.rel="noopener"; }
-})();
-</script>
-
-<!-- Guest play is enabled for every arcade game. Account sign-in is optional. -->
+<script>(()=>{const panel=document.getElementById("arcade-first-visit"),button=document.getElementById("enter-arcade");if(!panel||!button)return;const key="mindspace-arcade-intro-seen-v1";let seen=false;try{seen=localStorage.getItem(key)==="yes"}catch(e){}if(seen){panel.remove();return;}button.addEventListener("click",()=>{try{localStorage.setItem(key,"yes")}catch(e){}panel.remove();document.getElementById("game-search")?.focus();});})();</script>
 </body></html>
