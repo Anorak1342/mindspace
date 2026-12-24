@@ -1,0 +1,11 @@
+import{c as f,a as u,s as w}from"./index-_2bpBj2N.js";import{j as y,c as l,u as g,b as p}from"./query-C4juxkkw.js";/**
+ * @license lucide-react v0.462.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const M=f("Check",[["path",{d:"M20 6 9 17l-5-5",key:"1gmf2c"}]]);/**
+ * @license lucide-react v0.462.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const j=f("ChevronDown",[["path",{d:"m6 9 6 6 6-6",key:"qrunsl"}]]),q=[],h=!1,v=e=>h,k=e=>h,E=e=>!0,A=e=>{if(typeof e!="string")return!0;if(e.startsWith("bike_")){const c=window.__MR&&window.__MR.bikes;return!c||c.includes(e.slice(5))}return!0},m=(e,t)=>e==null?void 0:{id:e,cost:0,is_active:A(e),requires_claim:!1,sort:0,purchase_url:null},D=(e,t)=>!0,_=(e,t)=>A(e),x=(e,t)=>A(e),F=(e,t,r)=>e.filter(n=>{const o=t(n);return o===null||A(o)}),I=(e,t)=>null,P=({className:e})=>y.jsx("svg",{viewBox:"0 0 24 24",className:e,"aria-hidden":"true",fill:"currentColor",fillRule:"evenodd",children:y.jsx("path",{d:"M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21ZM12 3.2a8.8 8.8 0 1 1 0 17.6 8.8 8.8 0 0 1 0-17.6ZM12 4.4a7.6 7.6 0 1 0 0 15.2 7.6 7.6 0 0 0 0-15.2ZM12.00 6.10L13.47 9.98L17.61 10.18L14.38 12.77L15.47 16.77L12.00 14.50L8.53 16.77L9.62 12.77L6.39 10.18L10.53 9.98Z"})}),L={items:[],unlocked:[],balance:0},b=()=>{const{user:e,loading:t}=u();return l({queryKey:["game-progress",(e==null?void 0:e.id)??"anon"],enabled:!t,queryFn:async()=>L,staleTime:1/0})},B=()=>{const e=g();return p({retry:!1,mutationFn:async r=>{},onSuccess:()=>e.invalidateQueries({queryKey:["game-progress"]})})},K=e=>l({queryKey:["game-coin-factor",e],queryFn:async()=>1,staleTime:1/0}),Q=async e=>({awards:[],rejection:null}),R=()=>{const{user:e,loading:t}=u();b();return{user:e,loading:t,username:null,balance:null,ready:!0}};export{M as C,q as D,P as M,b as a,j as b,K as c,E as d,v as e,Q as f,m as g,D as h,x as i,_ as j,F as k,B as l,I as p,R as u};
