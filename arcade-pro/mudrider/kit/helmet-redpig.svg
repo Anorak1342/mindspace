@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1344" height="864" viewBox="0 0 896 576">
+  <defs>
+    <linearGradient id="blue" x2=".1" y2="1">
+      <stop stop-color="#020b5f"/>
+      <stop offset=".26" stop-color="#0024be"/>
+      <stop offset=".54" stop-color="#0034e0"/>
+      <stop offset=".82" stop-color="#0023b8"/>
+      <stop offset="1" stop-color="#00117e"/>
+    </linearGradient>
+    <radialGradient id="pearl" cx=".79" cy=".65" r=".57">
+      <stop stop-color="#fffdf7" stop-opacity=".96"/>
+      <stop offset=".5" stop-color="#f5f5ef" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#d5d5d4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="silver" x2=".22" y2="1">
+      <stop stop-color="#777c85"/>
+      <stop offset=".3" stop-color="#f6f5ef"/>
+      <stop offset=".53" stop-color="#bfc0c1"/>
+      <stop offset=".77" stop-color="#94989e"/>
+      <stop offset="1" stop-color="#545862"/>
+    </linearGradient>
+    <linearGradient id="sun" x2=".25" y2="1">
+      <stop stop-color="#ffdf24"/>
+      <stop offset="1" stop-color="#ffaf00"/>
+    </linearGradient>
+    <pattern id="digital" width="160" height="144" patternUnits="userSpaceOnUse">
+      <path fill="#010414" opacity=".76" d="M0 0H24V16H16V32H8V24H0Z M56 8H72V24H88V40H72V32H64V48H48V32H40V24H56Z
+        M104 0H120V16H112V24H104Z M136 24H152V48H144V64H128V56H112V40H136Z
+        M8 80H24V64H40V88H56V96H32V112H16V96H8Z M80 64H96V80H112V96H88V88H72V80H80Z
+        M120 112H136V88H152V120H144V136H120Z M56 120H72V112H88V136H64V128H56Z M0 128H8V144H0Z"/>
+      <path fill="#050a21" opacity=".34" d="M24 0H48V8H32V24H24Z M72 0H88V16H72Z M120 8H144V24H136V16H120Z
+        M16 32H40V48H56V64H48V56H24V40H16Z M88 24H104V48H96V56H80V40H88Z M152 32H160V56H152Z
+        M0 56H8V72H0Z M64 64H80V72H72V80H56V72H64Z M104 64H136V80H128V96H112V80H104Z
+        M0 96H16V120H32V136H16V128H0Z M40 104H64V112H48V128H40Z M88 96H104V112H112V136H96V120H88Z M144 120H160V144H152V136H144Z"/>
+      <path fill="#fff" opacity=".055" d="M0 40H8V48H0Z M40 8H56V16H40Z M88 16H96V24H88Z M120 24H128V40H112V32H120Z
+        M24 56H40V64H24Z M56 48H72V56H64V64H56Z M144 64H160V72H152V80H144Z M64 96H80V112H72V104H64Z
+        M8 112H16V120H8Z M32 128H40V144H24V136H32Z M112 136H128V144H112Z"/>
+    </pattern>
+    <!-- Leaping pig with a corkscrew tail, cloven hooves and a broad snout. -->
+    <path id="tail" d="M120 36Q135 43 144 32C152 21 140 15 136 24C131 37 152 42 161 23"/>
+    <path id="runner" d="M12 34Q17 22 29 20L25 6Q39 8 46 16L51 16Q59 7 72 7L67 19
+      C94 7 122 14 130 34Q133 41 130 48L145 56L154 55L159 64L143 69L121 61L114 66L119 73L105 80L98 70
+      Q79 76 63 70L51 82L39 79L46 68L34 67L20 75L10 70L23 59L13 56Q3 57 3 45Q3 34 12 34Z"/>
+    <g id="pig" stroke-linejoin="round" stroke-linecap="round">
+      <use xlink:href="#tail" fill="none" stroke="#fff" stroke-width="11"/>
+      <use xlink:href="#runner" fill="#fff" stroke="#fff" stroke-width="6"/>
+      <use xlink:href="#tail" fill="none" stroke="#ec1139" stroke-width="5"/>
+      <use xlink:href="#runner" fill="#ec1139"/>
+      <path fill="#a80934" d="M23 59L10 70L20 75L34 67L46 68L54 63Q33 66 23 59Z M98 70L105 80L119 73L114 66L121 61L110 55Z
+        M63 70Q87 67 100 56Q95 68 114 65Q84 78 63 70Z M130 48L119 43Q123 59 143 69L159 64L154 55L145 56Z"/>
+      <path fill="#ff8591" d="M50 24Q55 15 66 12L59 28Z M32 17L30 11L39 16Z"/>
+      <path fill="#fff" d="M72 23Q91 14 108 21L89 21L77 25Z M25 31L43 26Q41 44 30 40Z M26 53Q39 56 49 47Q42 62 26 53Z"/>
+      <path fill="#291531" d="M29 32L38 30Q38 38 32 37Z M40 79L44 73L51 82Z M11 70L16 66L20 75Z M105 80L111 77L101 74Z M159 64L154 55L149 56L152 65Z"/>
+      <path fill="#ff98a2" stroke="#a80934" stroke-width="2.5" d="M2 44C3 34 8 31 17 33Q30 35 25 50C22 59 9 59 4 55Q0 52 2 44Z"/>
+      <path stroke="#520d2b" stroke-width="4.2" d="M9 42L8 48M18 42L17 48"/>
+      <path fill="none" stroke="#fff" stroke-width="2.5" d="M113 43Q103 44 102 55M60 56Q62 62 55 69"/>
+    </g>
+
+    <!-- RedPig, outlined once for the chin guard and both badges. -->
+    <path id="letters" fill-rule="evenodd" d="M0 0H24C50 0 52 29 35 37L50 61H31L15 34V61H0ZM15 12V29H21C35 29 35 12 21 12Z
+      M91 43H60C61 52 72 55 78 49H90C86 67 46 69 46 40C46 9 95 10 91 43ZM60 35H78C77 25 62 25 60 35Z
+      M126 0H141V61H127V57C115 69 94 60 94 40C94 20 114 11 126 23ZM109 40C109 54 127 54 127 40C127 26 109 26 109 40Z
+      M153 0H177C207 0 207 42 178 42H169V61H153ZM169 12V30H175C189 30 189 12 175 12Z
+      M205 19H220V61H205ZM204 7A8.5 8.5 0 1 0 221 7A8.5 8.5 0 1 0 204 7Z
+      M257 19H272V58C272 85 230 86 226 64H242C245 71 257 69 257 60V55C244 66 225 57 225 39C225 21 244 11 257 23Z
+      M240 39C240 52 258 52 258 39C258 26 240 26 240 39Z"/>
+    <g id="word" stroke-linejoin="round">
+      <use xlink:href="#letters" fill="#fff" stroke="#fff" stroke-width="10"/>
+      <use xlink:href="#letters" fill="#ed002b"/>
+    </g>
+    <g id="badge" stroke-linejoin="round">
+      <path fill="#ffbe11" d="M-150 -36H-54V-12H-130Z M-120 0H-54V20H-101Z M150 -36H54V-12H130Z M120 0H54V20H101Z"/>
+      <path fill="#ec1139" stroke="#fff" stroke-width="8" d="M-53 -15L-66 -65Q-42 -65 -26 -46Q0 -55 26 -46Q42 -65 66 -65L53 -15C84 84 -84 84 -53 -15Z"/>
+      <path fill="#fff" d="M-44 -15L-10 -5Q-38 15 -44 -15Z M44 -15L10 -5Q38 15 44 -15Z"/>
+      <rect x="-34" y="6" width="68" height="38" rx="19" fill="#ffb6b5"/>
+      <path stroke="#491431" stroke-width="11" stroke-linecap="round" d="M-13 20V30M13 20V30"/>
+      <use xlink:href="#word" transform="translate(-136 66)"/>
+    </g>
+    <g id="crown">
+      <!-- Crown and peak share their longitudinal split. -->
+      <path fill="url(#silver)" d="M0 0H1024V480H0Z"/>
+      <path fill="url(#blue)" d="M512 0H1024V208H512ZM0 208H512V480H0Z"/>
+      <path fill="url(#digital)" d="M0 0H1024V480H0Z"/>
+      <path fill="url(#pearl)" d="M354 28H512V208H354Z"/>
+      <path fill="#050818" d="M428 165L467 202L437 180Z M596 165L557 202L587 180Z M427 224L473 260L439 241Z M597 224L551 260L585 241Z"/>
+      <path stroke="#fff" stroke-width="2" opacity=".8" d="M434 178L467 202M590 178L557 202M432 236L473 260M592 236L551 260"/>
+      <g fill="#fff" fill-opacity=".24" stroke="#070c1b" stroke-opacity=".45" stroke-width="2">
+        <circle cx="455" cy="335" r="11"/>
+        <circle cx="569" cy="335" r="11"/>
+      </g>
+      <use xlink:href="#badge" transform="translate(512 411) scale(.25)"/>
+    </g>
+    <g id="sides">
+      <path fill="url(#silver)" d="M0 480H1024V768H0Z"/>
+      <path fill="url(#blue)" d="M248 480H512V768H248Z M776 480H1024V768H776Z"/>
+      <path fill="url(#digital)" d="M0 480H1024V768H0Z"/>
+      <path fill="url(#sun)" d="M0 530H93A123 123 0 0 1 201 712L173 768H0Z"/>
+      <path fill="#072556" d="M0 550L66 768H0Z M1024 550L958 768H1024Z"/>
+      <path fill="#bd7003" opacity=".6" d="M31 654L174 651L61 668ZM52 709L124 693L66 716Z"/>
+      <path fill="#fff2af" d="M47 671L108 670L129 684L59 694Z"/>
+      <path fill="#0b1c37" d="M47 669L106 668L129 682L58 690Z"/>
+      <path fill="#324b65" d="M55 674L106 672L124 682L63 689Z"/>
+      <use xlink:href="#pig" transform="translate(163 629) rotate(-7) scale(1.056 .896)"/>
+      <use xlink:href="#word" transform="translate(722 622) rotate(9) scale(.784 .816)"/>
+      <use xlink:href="#badge" transform="translate(512 621) scale(.29 .28)"/>
+    </g>
+  </defs>
+
+  <!-- Packed to match shellPanelUv. Both cheeks include 16 extra units past the nape for filtering. -->
+  <rect width="896" height="576" fill="#072556"/>
+  <svg x="0" y="48" width="352" height="480" viewBox="336 0 352 480" overflow="hidden">
+    <use xlink:href="#crown"/>
+  </svg>
+  <svg x="352" y="0" width="544" height="288" viewBox="-16 480 544 288" overflow="hidden">
+    <use xlink:href="#sides"/>
+  </svg>
+  <svg x="352" y="288" width="544" height="288" viewBox="496 480 544 288" overflow="hidden">
+    <use xlink:href="#sides"/>
+  </svg>
+</svg>
