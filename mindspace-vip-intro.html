@@ -24,14 +24,18 @@ button{font:600 14px system-ui,sans-serif;color:var(--ink);background:rgba(244,2
 button:hover{background:rgba(255,211,77,.14)}
 button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
-body.embed .ctrl{display:none}
+body.embed .ctrl,body.embed .hint{display:none}
+.hint{position:fixed;left:16px;bottom:16px;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;font-size:13px;color:#a99fc9;border:1px dashed rgba(244,240,255,.2);pointer-events:none;transition:opacity .4s}
+.hint.off{opacity:0}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 <div class="word" id="word" aria-label="mindspace VIP"></div>
 <div class="tag" id="tag">members only. obviously.</div>
+<div class="hint" id="hint">Tap anywhere for thunder</div>
 <div class="ctrl">
+<button id="sound" aria-pressed="true">Sound</button>
 <button id="loop" aria-pressed="false">Loop</button>
 <button id="replay">Replay</button>
 </div>
@@ -60,6 +64,64 @@ function jag(x1,y1,x2,y2,disp,depth,out){
   jag(x1,y1,mx,my,disp/2,depth-1,out);
   jag(mx,my,x2,y2,disp/2,depth-1,out);
 }
+
+
+let ac=null,master=null,noiseBuf=null,brownBuf=null,soundOn=true,fired=new Set();
+function makeBufs(){
+  const len=ac.sampleRate*4;noiseBuf=ac.createBuffer(1,len,ac.sampleRate);brownBuf=ac.createBuffer(1,len,ac.sampleRate);
+  const w=noiseBuf.getChannelData(0),b=brownBuf.getChannelData(0);let last=0;
+  for(let i=0;i<len;i++){w[i]=Math.random()*2-1;last=(last+.02*w[i])/1.02;b[i]=last*3.5}
+}
+function unlock(){
+  if(ac){ac.resume();return false}
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+  ac=new AC();makeBufs();
+  const comp=ac.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=6;comp.connect(ac.destination);
+  master=ac.createGain();master.gain.value=soundOn?.9:0;master.connect(comp);
+  ambient();return true;
+}
+function src(buf,loop){const n=ac.createBufferSource();n.buffer=buf;n.loop=!!loop;n.playbackRate.value=rnd(.9,1.1);return n}
+function env(g,t,a,peak,d){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+d)}
+function noise(buf,type,freq,q,a,peak,d,delay=0){
+  const t=ac.currentTime+delay,n=src(buf),f=ac.createBiquadFilter(),g=ac.createGain();
+  f.type=type;f.frequency.value=freq;f.Q.value=q;n.connect(f).connect(g).connect(master);env(g,t,a,peak,d);n.start(t,rnd(0,2));n.stop(t+a+d+.1);return f;
+}
+function tone(type,f1,f2,a,peak,d,delay=0){
+  const t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();
+  o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+a+d);o.connect(g).connect(master);env(g,t,a,peak,d);o.start(t);o.stop(t+a+d+.1);
+}
+function ambient(){
+  const n=src(brownBuf,true),f=ac.createBiquadFilter(),g=ac.createGain(),lfo=ac.createOscillator(),lg=ac.createGain();
+  f.type='lowpass';f.frequency.value=140;g.gain.value=.16;lfo.frequency.value=.13;lg.gain.value=.07;
+  lfo.connect(lg).connect(g.gain);n.connect(f).connect(g).connect(master);n.start();lfo.start();
+}
+function distantThunder(){noise(brownBuf,'lowpass',260,.7,.25,.45,2.2);noise(brownBuf,'lowpass',120,.7,.5,.35,2.6,.15)}
+function strike(){
+  noise(noiseBuf,'highpass',1800,.7,.004,1,.18);
+  noise(noiseBuf,'bandpass',900,1.2,.003,.8,.35);
+  for(let i=0;i<5;i++)noise(noiseBuf,'highpass',2500,.7,.002,rnd(.25,.5),rnd(.04,.09),rnd(.03,.22));
+  const f=noise(brownBuf,'lowpass',900,.8,.02,1.2,4.2,.05);f.frequency.setValueAtTime(900,ac.currentTime+.05);f.frequency.exponentialRampToValueAtTime(90,ac.currentTime+2.5);
+  noise(brownBuf,'lowpass',160,.9,.3,.9,3.6,.6);
+  tone('sine',70,28,.01,.9,1.6);
+}
+function buzz(){
+  const t=ac.currentTime,o=ac.createOscillator(),o2=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain(),am=ac.createOscillator(),ag=ac.createGain();
+  o.type='sawtooth';o.frequency.value=110;o2.type='square';o2.frequency.value=166;f.type='bandpass';f.frequency.value=1400;f.Q.value=1.6;
+  am.type='square';am.frequency.value=31;ag.gain.value=.12;am.connect(ag).connect(g.gain);
+  o.connect(f);o2.connect(f);f.connect(g).connect(master);
+  g.gain.setValueAtTime(.18,t);g.gain.linearRampToValueAtTime(.16,t+.6);g.gain.exponentialRampToValueAtTime(0.0001,t+1.3);
+  [o,o2,am].forEach(x=>{x.start(t);x.stop(t+1.4)});
+  for(let i=0;i<14;i++)noise(noiseBuf,'bandpass',rnd(2500,5000),3,.002,rnd(.08,.22),rnd(.02,.06),rnd(0,1.1));
+}
+function zap(level=1){noise(noiseBuf,'bandpass',rnd(3000,5200),4,.002,.16*level,.05);tone('square',rnd(900,1400),rnd(300,500),.002,.03*level,.06)}
+function chargeUp(){tone('sine',220,1320,.05,.07,.7);tone('triangle',330,1980,.05,.04,.7)}
+function vipSlam(){
+  noise(noiseBuf,'highpass',1500,.7,.003,.7,.12);
+  tone('sine',110,40,.005,.8,.5);
+  [523.25,659.25,783.99,1046.5].forEach((fq,i)=>tone('triangle',fq,fq*1.01,.01,.07,.9,i*.035));
+  for(let i=0;i<4;i++)zap(.8);
+}
+function cue(key,at,fn){if(lastT>=at&&!fired.has(key)){fired.add(key);if(ac&&soundOn&&!reduce)fn()}}
 
 function makeBolt(x1,y1,x2,y2,spread,branchy){
   const trunk=[[x1,y1]];
@@ -109,7 +171,7 @@ function build(){
 }
 
 function reset(){
-  t0=performance.now();lastT=0;done=false;vipZapped=false;sparks=[];crawlers=[];
+  t0=performance.now();lastT=0;done=false;vipZapped=false;sparks=[];crawlers=[];fired=new Set();
   const sx=cx+rnd(-.16,.16)*W;
   mainBolt=makeBolt(sx,-20,cx,cy,Math.min(W,H)*.32,true);
   flickers=[.45,.95,1.2].map(at=>({at,bolt:makeBolt(rnd(0,W),-10,rnd(0,W),rnd(.12,.3)*H,W*.08,false)}));
@@ -199,7 +261,7 @@ function frame(now){
   }
 
   if(t>STRIKE+2.2&&Math.random()<dt*1.6){
-    const i=Math.floor(rnd(0,nodes.length-1));crawlers.push({i,born:t,pts:electrify(nodes[i],nodes[i+1],R*.06)});
+    const i=Math.floor(rnd(0,nodes.length-1));crawlers.push({i,born:t,pts:electrify(nodes[i],nodes[i+1],R*.06)});if(ac&&soundOn&&!reduce)zap(.6);
   }
   crawlers=crawlers.filter(c=>t-c.born<.18);
   crawlers.forEach(c=>strokePath(c.pts,1,1.3,`rgba(143,240,255,${1-(t-c.born)/.18})`,12,'#a68bff'));
@@ -225,10 +287,14 @@ function frame(now){
     ctx.fillStyle=`rgba(240,236,255,${.8*a})`;ctx.fillRect(0,0,W,H);
   }
 
+  flickers.forEach((f,i)=>cue('f'+i,f.at,distantThunder));
+  cue('strike',STRIKE,strike);
+  cue('buzz',STRIKE+.05,buzz);
+  cue('charge',STRIKE+1.4,chargeUp);
   letters.forEach((l,i)=>{if(t>STRIKE+1.9+i*.07)l.classList.add('on')});
   const vipAt=STRIKE+1.9+letters.length*.07+.25;
   if(t>vipAt&&!vipZapped){
-    vipZapped=true;vipEl.classList.add('on');
+    vipZapped=true;vipEl.classList.add('on');if(ac&&soundOn&&!reduce)vipSlam();
     setTimeout(()=>vipEl.classList.add('zap'),60);
     const r=vipEl.getBoundingClientRect();burst(50,r.left+r.width/2,r.top+r.height/2,R*.05);
   }
@@ -239,7 +305,11 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 
-document.getElementById('replay').addEventListener('click',reset);
+const hint=document.getElementById('hint'),soundBtn=document.getElementById('sound');
+function first(e){if(e.target.closest&&e.target.closest('#sound,#loop'))return;removeEventListener('pointerdown',first,true);removeEventListener('keydown',first,true);hint.classList.add('off');if(soundOn&&unlock()&&e.target.id!=='replay')reset()}
+addEventListener('pointerdown',first,true);addEventListener('keydown',first,true);
+soundBtn.addEventListener('click',()=>{soundOn=!soundOn;soundBtn.setAttribute('aria-pressed',soundOn);if(soundOn&&unlock()){hint.classList.add('off');reset()}if(master)master.gain.setTargetAtTime(soundOn?.9:0,ac.currentTime,.05)});
+document.getElementById('replay').addEventListener('click',()=>{unlock();reset()});
 const loopBtn=document.getElementById('loop');
 loopBtn.addEventListener('click',()=>{looping=!looping;loopBtn.setAttribute('aria-pressed',looping);if(looping&&done)reset()});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{build();reset()},150)});
