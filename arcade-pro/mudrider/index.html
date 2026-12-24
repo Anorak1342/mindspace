@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="mudrider-distribution" content="game">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>MudRider World · Mindspace</title>
+    <meta name="description" content="MudRider World — mountain bike riding game">
+    <meta name="author" content="MudRider" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="./icons/game-icon.png" type="image/png">
+    <link rel="shortcut icon" href="./icons/game-icon.png" type="image/png">
+    
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="./icons/game-icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/game-icon.png">
+    
+    <!-- PWA Icons -->
+    <link rel="manifest" href="./manifest-game.json">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="color-scheme" content="light only">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="MudRider">
+
+    <meta property="og:title" content="MudRider World">
+    <meta property="og:description" content="MudRider World — mountain bike riding game">
+    <meta property="og:type" content="website" />
+    
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@MudRider" />
+    
+    <script src="./mudrider-config.js"></script>
+    <script src="./mudrider-offline.js"></script>
+    <script type="module" crossorigin src="./assets/index-_2bpBj2N.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/react-vendor-CqzC68fF.js">
+    <link rel="modulepreload" crossorigin href="./assets/query-C4juxkkw.js">
+    <link rel="modulepreload" crossorigin href="./assets/supabase-Bwesprca.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-CKlO5WuL.css">
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <!-- Classic script runs even when the application module cannot load. -->
+    <script>
+      (function () {
+        var timer, ready = false, panel, panelCode, notice, noticeCode;
+        var recent = [], canvases = [];
+        function active() {
+          return /^\/game(?:\/|$)/.test(location.pathname) || /^#\/game(?:\/|\?|$)/.test(location.hash) || !!document.querySelector('base') || (location.pathname === '/' && !!document.querySelector('meta[name="mudrider-distribution"][content="game"]'));
+        }
+        function remember(code, detail) {
+          recent.push({ code: code, detail: String(detail || '').slice(0, 1600) });
+          if (recent.length > 12) recent.shift();
+        }
+        function appSource(source) {
+          if (!source) return false;
+          try {
+            var url = new URL(source, document.baseURI || location.href);
+            return url.origin === location.origin &&
+              (/\/assets\/[^/]+\.m?js(?::\d+(?::\d+)?)?$/.test(url.pathname) || /\/src\/.*\.[jt]sx?(?::\d+(?::\d+)?)?$/.test(url.pathname));
+          } catch (error) { return false; }
+        }
+        function appStack(stack) {
+          var sources = String(stack || '').match(/https?:\/\/[^\s)]+/g) || [];
+          for (var i = 0; i < sources.length; i++) if (appSource(sources[i])) return true;
+          return false;
+        }
+        function describe(error, event) {
+          // Safari's stack can omit the error name and message. Keep both explicitly.
+          var message = error && error.message ? (error.name || 'Error') + ': ' + error.message : String(error || '');
+          var parts = [message];
+          if (error && error.stack && error.stack !== message) parts.push(error.stack);
+          if (event && event.filename) parts.push(event.filename + ':' + (event.lineno || 0) + ':' + (event.colno || 0));
+          if (window.__gameDiagnostics.graphics) parts.push(window.__gameDiagnostics.graphics);
+          return parts.join('\n');
+        }
+        function clearPanel(code) {
+          if (!panel || (code && panelCode !== code)) return;
+          if (panel.parentNode) panel.parentNode.removeChild(panel);
+          panel = null; panelCode = null;
+        }
+        function clearNotice() {
+          if (notice && notice.parentNode) notice.parentNode.removeChild(notice);
+          notice = null; noticeCode = null;
+        }
+        function notify(code, message) {
+          if (!active() || panel) return;
+          clearNotice(); noticeCode = code;
+          notice = document.createElement('div');
+          notice.setAttribute('role', 'status');
+          notice.style.cssText = 'position:fixed;left:16px;right:16px;top:16px;z-index:2147483646;pointer-events:none;color:white;font:14px/1.5 sans-serif;text-align:center';
+          var box = document.createElement('div');
+          box.style.cssText = 'display:inline-block;max-width:560px;padding:12px 16px;background:#10141ee8;border-radius:4px;pointer-events:auto';
+          var text = document.createElement('span'); text.textContent = message; box.appendChild(text);
+          var retry = document.createElement('button'); retry.textContent = '重新加载';
+          retry.style.cssText = 'margin-left:12px;padding:6px 10px;background:#ffc83d;color:#111;border:0;cursor:pointer';
+          retry.onclick = function () { location.reload(); }; box.appendChild(retry);
+          var dismiss = document.createElement('button'); dismiss.textContent = '继续等待';
+          dismiss.style.cssText = 'margin-left:8px;padding:6px;background:transparent;color:white;border:0;cursor:pointer';
+          dismiss.onclick = clearNotice; box.appendChild(dismiss);
+          notice.appendChild(box); document.body.appendChild(notice);
+        }
+        function show(code, message, detail) {
+          if (!active()) return;
+          remember(code, detail);
+          clearTimeout(timer); clearNotice();
+          if (panel) return;
+          panelCode = code;
+          panel = document.createElement('div');
+          panel.setAttribute('role', 'alertdialog');
+          panel.setAttribute('aria-label', '游戏运行提示');
+          panel.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#10141e;color:white;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;font:16px/1.6 sans-serif;overflow:auto';
+          var box = document.createElement('div'); box.style.cssText = 'max-width:560px;width:100%;margin:auto;overflow-wrap:anywhere';
+          var title = document.createElement('h2'); title.textContent = '游戏暂时无法运行'; box.appendChild(title);
+          var text = document.createElement('p'); text.textContent = message; box.appendChild(text);
+          var info = document.createElement('pre'); info.style.cssText = 'white-space:pre-wrap;font:12px/1.5 monospace;background:#ffffff10;padding:12px';
+          info.textContent = '错误代码：' + code + '\n' + String(detail || '').slice(0, 1600) + '\n运行环境：' + navigator.userAgent;
+          box.appendChild(info);
+          var hint = document.createElement('p'); hint.textContent = '请截图反馈此提示，便于定位问题。'; box.appendChild(hint);
+          var retry = document.createElement('button'); retry.textContent = '重新加载'; retry.style.cssText = 'padding:12px 24px;background:#ffc83d;color:#111;border:0;font:700 16px sans-serif;cursor:pointer';
+          retry.onclick = function () { location.reload(); }; box.appendChild(retry);
+          panel.appendChild(box); document.body.appendChild(panel);
+        }
+        function anyLost() { return canvases.some(function (entry) { return entry.lost && entry.canvas.isConnected; }); }
+        window.__gameDiagnostics = {
+          fail: show, record: remember, events: recent,
+          ready: function () {
+            ready = true; clearTimeout(timer);
+            // Explicit successful initialization supersedes earlier failures, including scene failures.
+            if (!anyLost()) { clearPanel(); clearNotice(); }
+          },
+          trackCanvas: function (canvas) {
+            // Observe the actual renderer's context, never allocate an extra test context.
+            try {
+              var gl = canvas.getContext('webgl2');
+              if (gl) window.__gameDiagnostics.graphics = gl.getParameter(gl.VERSION) + ' / ' + gl.getParameter(gl.SHADING_LANGUAGE_VERSION);
+            } catch (error) { remember('GRAPHICS_INFO_FAILED', describe(error)); }
+            var entry = { canvas: canvas, lost: false, timer: null };
+            canvases.push(entry);
+            function recovered() {
+              clearTimeout(entry.timer); entry.timer = null; entry.lost = false;
+              if (!anyLost()) {
+                clearPanel('WEBGL_CONTEXT_LOST');
+                if (noticeCode === 'WEBGL_RECOVERING') clearNotice();
+              }
+            }
+            function lost(event) {
+              if (!canvas.isConnected) return;
+              event.preventDefault(); // Allow the browser and Three.js to restore GPU resources.
+              if (entry.lost) return;
+              entry.lost = true;
+              remember('WEBGL_CONTEXT_LOST', 'Main scene context lost; waiting for restoration.');
+              notify('WEBGL_RECOVERING', '图形环境正在恢复，请稍候。');
+              entry.timer = setTimeout(function () {
+                if (entry.lost && canvas.isConnected) show('WEBGL_CONTEXT_LOST', '图形环境暂未恢复。可以重新加载游戏，或继续等待系统恢复。', window.__gameDiagnostics.graphics || 'WebGL context lost');
+                else recovered();
+              }, 20000);
+            }
+            function restored() {
+              if (!entry.lost) return;
+              clearTimeout(entry.timer); entry.timer = null; entry.lost = false;
+              remember('WEBGL_CONTEXT_RESTORED', 'Main scene context restored.');
+              // Three.js rebuilds its context in its own listener before the next task.
+              setTimeout(function () { if (!entry.lost) recovered(); }, 0);
+            }
+            canvas.addEventListener('webglcontextlost', lost);
+            canvas.addEventListener('webglcontextrestored', restored);
+            return function () {
+              canvas.removeEventListener('webglcontextlost', lost);
+              canvas.removeEventListener('webglcontextrestored', restored);
+              recovered();
+              var i = canvases.indexOf(entry); if (i !== -1) canvases.splice(i, 1);
+            };
+          }
+        };
+        window.addEventListener('error', function (event) {
+          if (!active()) return;
+          var target = event.target;
+          if (target && target.tagName === 'SCRIPT' && target.type === 'module' && appSource(target.src)) {
+            remember('SCRIPT_LOAD_FAILED', target.src);
+            // Give an already running/booting app a chance to recover. Only an unloaded entry is fatal.
+            setTimeout(function () {
+              if (!ready && !window.__gameDiagnostics.chunkRetries) show('SCRIPT_LOAD_FAILED', '游戏程序未能加载，请检查网络或刷新以获取最新版本。', target.src);
+            }, 1500);
+          } else if (event.message) {
+            var opaque = /^script error\.?$/i.test(event.message.trim());
+            var own = event.filename ? appSource(event.filename) : appStack(event.error && event.error.stack);
+            remember(!opaque && own ? 'RUNTIME_ERROR' : 'UNATTRIBUTED_SCRIPT_ERROR', describe(event.error || event.message, event));
+          }
+        }, true);
+        window.addEventListener('unhandledrejection', function (event) {
+          if (!active()) return;
+          var detail = describe(event.reason);
+          remember(appStack(detail) ? 'PROMISE_ERROR' : 'UNATTRIBUTED_PROMISE_ERROR', detail);
+        });
+        window.addEventListener('vite:preloadError', function (event) {
+          // Lazy routes report a fatal error only after all attempts fail. Other preload failures are diagnostic only.
+          remember('CHUNK_RETRY', describe(event.payload));
+        });
+        if (active()) timer = setTimeout(function () {
+          if (!ready && !panel) {
+            remember('STARTUP_TIMEOUT', JSON.stringify(recent));
+            notify('STARTUP_TIMEOUT', '加载时间较长，游戏仍在尝试启动。可继续等待或重新加载。');
+          }
+        }, 45000);
+      })();
+    </script>
+  </body>
+</html>
